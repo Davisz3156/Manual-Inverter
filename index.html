@@ -87,9 +87,33 @@
       scrollbar-width: none;
     }
   </style>
+
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1140689912113974');
+  fbq('track', 'PageView');
+  </script>
+  <!-- End Meta Pixel Code -->
+
+  <!-- Utmizey Pixel de Vendas -->
+  <script src="https://cdn.mizey.com.br/v3/pixel.js" data-utmizey-pixel="23626c11-b83d-444d-8061-8d22eeb97585" defer></script>
+
+  <!-- Utmizey Script de UTMs -->
+  <script src="https://cdn.mizey.com.br/v3/utmizey.js" data-utmizey-id="2602fc0d-7a48-4657-bc74-94fd23eb893d" defer></script>
 </head>
 
 <body class="antialiased selection:bg-[#18A957] selection:text-white">
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1140689912113974&ev=PageView&noscript=1"
+  /></noscript>
 
   <!-- =====================================================================
        1. FAIXA DE TOPO
@@ -1081,7 +1105,7 @@
               ou 6x de R$ 5,22 • Você economiza R$ 120,00
             </p>
 
-            <a href="#" data-checkout="completo"
+            <a href="https://syncpaycheckout.com/checkout/a368a116-6a23-4f40-85f3-fd7891df2ecb+a368a2cf-f83a-4ac2-ba1e-477f3283ac6c" data-checkout="completo"
               class="block w-full bg-[#18A957] hover:bg-[#148F49] text-white font-bold text-sm rounded-full py-3.5 text-center shadow-lg transition">
               QUERO O PLANO COMPLETO
             </a>
@@ -1217,12 +1241,12 @@
         único)
       </p>
 
-      <a href="#" data-checkout="upgrade"
+      <a href="https://syncpaycheckout.com/checkout/a36a73fe-ba58-4c8c-93dc-f0512674f58a+a368a2cf-f83a-4ac2-ba1e-477f3283ac6c" data-checkout="upgrade"
         class="mt-5 block w-full bg-[#18A957] hover:bg-[#148F49] text-white font-bold text-[13px] sm:text-sm rounded-full py-3.5 px-4 shadow-lg transition">
         SIM! QUERO O PLANO COMPLETO POR R$ 21,90
       </a>
 
-      <a href="#" data-checkout="basico"
+      <a href="https://syncpaycheckout.com/checkout/a36a751a-835b-4d3c-a3c9-90c29eab548d+a368a2cf-f83a-4ac2-ba1e-477f3283ac6c" data-checkout="basico"
         class="inline-block mt-3 text-[11px] text-slate-500 hover:text-slate-700 underline underline-offset-2">
         Não obrigado, quero continuar apenas com o Plano Básico por R$ 17,90
       </a>
@@ -1288,7 +1312,7 @@
     const CHECKOUT_BASICO_URL = "https://syncpaycheckout.com/checkout/a36a751a-835b-4d3c-a3c9-90c29eab548d+a368a2cf-f83a-4ac2-ba1e-477f3283ac6c";   // R$ 17,90
     const CHECKOUT_COMPLETO_URL = "https://syncpaycheckout.com/checkout/a368a116-6a23-4f40-85f3-fd7891df2ecb+a368a2cf-f83a-4ac2-ba1e-477f3283ac6c"; // R$ 27,90
     const CHECKOUT_UPGRADE_URL = "https://syncpaycheckout.com/checkout/a36a73fe-ba58-4c8c-93dc-f0512674f58a+a368a2cf-f83a-4ac2-ba1e-477f3283ac6c";  // R$ 21,90 (pop-up de upgrade)
-    const META_PIXEL_ID = ""; // Se preenchido, dispara PageView no load e InitiateCheckout apenas no clique final de checkout
+    const META_PIXEL_ID = "1140689912113974"; // Inicializado no <head> com PageView único e InitiateCheckout no clique
 
     // =========================================================================
     // 2. VERIFICAÇÃO DE IMAGENS FALLBACK
@@ -1316,48 +1340,22 @@
     }
 
     // =========================================================================
-    // 4. META PIXEL (PageView no load + InitiateCheckout SOMENTE no clique final)
+    // 4. META PIXEL (PageView no <head> + InitiateCheckout SOMENTE no clique final)
     // =========================================================================
-    let pixelBooted = false;
     let checkoutClickLock = false;
 
     function initMetaPixel() {
-      const cleanId = (META_PIXEL_ID || "").trim();
-      if (!cleanId || pixelBooted) return;
-      pixelBooted = true;
-
-      !(function (f, b, e, v, n, t, s) {
-        if (f.fbq) return;
-        n = f.fbq = function () {
-          n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
-        };
-        if (!f._fbq) f._fbq = n;
-        n.push = n;
-        n.loaded = !0;
-        n.version = "2.0";
-        n.queue = [];
-        t = b.createElement(e);
-        t.async = !0;
-        t.src = v;
-        s = b.getElementsByTagName(e)[0];
-        s.parentNode.insertBefore(t, s);
-      })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
-
-      window.fbq("init", cleanId);
-      window.fbq("track", "PageView");
+      // Meta Pixel inicializado globalmente no <head> sem duplicar PageView.
     }
 
     function trackInitiateCheckoutOnce(planKey) {
-      const cleanId = (META_PIXEL_ID || "").trim();
-      if (!cleanId || typeof window.fbq !== "function") return;
-
       const meta = {
         completo: { value: 27.90, content_name: "+140 Diagnósticos Split - Plano Completo" },
         upgrade: { value: 21.90, content_name: "+140 Diagnósticos Split - Upgrade Plano Completo" },
         basico: { value: 17.90, content_name: "+140 Diagnósticos Split - Plano Básico PDF" }
       }[planKey] || { value: 27.90, content_name: "+140 Diagnósticos Split" };
 
-      window.fbq("track", "InitiateCheckout", {
+      window.fbq?.("track", "InitiateCheckout", {
         currency: "BRL",
         value: meta.value,
         content_name: meta.content_name
@@ -1390,15 +1388,18 @@
     }
 
     function appendUtmsToUrl(baseUrl, captured) {
-      const query = new URLSearchParams(captured).toString();
-      if (!query) return baseUrl;
+      const keys = Object.keys(captured);
+      if (keys.length === 0) return baseUrl;
       try {
         const url = new URL(baseUrl, window.location.href);
-        Object.keys(captured).forEach((key) => {
-          url.searchParams.set(key, captured[key]);
+        keys.forEach((key) => {
+          if (!url.searchParams.has(key)) {
+            url.searchParams.set(key, captured[key]);
+          }
         });
         return url.toString();
       } catch (e) {
+        const query = new URLSearchParams(captured).toString();
         return baseUrl + (baseUrl.includes("?") ? "&" : "?") + query;
       }
     }
@@ -1413,7 +1414,8 @@
 
       document.querySelectorAll("a[data-checkout]").forEach((anchor) => {
         const planKey = anchor.getAttribute("data-checkout");
-        const baseUrl = urlMap[planKey];
+        const currentHref = anchor.getAttribute("href");
+        const baseUrl = currentHref && currentHref.startsWith("http") ? currentHref : urlMap[planKey];
         if (!baseUrl) return;
 
         const finalUrl = appendUtmsToUrl(baseUrl, captured);
