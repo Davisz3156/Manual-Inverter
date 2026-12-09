@@ -88,21 +88,6 @@
     }
   </style>
 
-  <!-- Meta Pixel Code -->
-  <script>
-  !function(f,b,e,v,n,t,s)
-  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-  n.queue=[];t=b.createElement(e);t.async=!0;
-  t.src=v;s=b.getElementsByTagName(e)[0];
-  s.parentNode.insertBefore(t,s)}(window, document,'script',
-  'https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', '1140689912113974');
-  fbq('track', 'PageView');
-  </script>
-  <!-- End Meta Pixel Code -->
-
   <!-- Utmizey Pixel de Vendas -->
   <script src="https://cdn.mizey.com.br/v3/pixel.js" data-utmizey-pixel="23626c11-b83d-444d-8061-8d22eeb97585" defer></script>
 
@@ -111,9 +96,6 @@
 </head>
 
 <body class="antialiased selection:bg-[#18A957] selection:text-white">
-  <noscript><img height="1" width="1" style="display:none"
-  src="https://www.facebook.com/tr?id=1140689912113974&ev=PageView&noscript=1"
-  /></noscript>
 
   <!-- =====================================================================
        1. FAIXA DE TOPO
@@ -1303,7 +1285,7 @@
   </div>
 
   <!-- =====================================================================
-       JAVASCRIPT PURO: CONFIGURAÇÃO, DATA, UTMs, META PIXEL & INTERAÇÕES
+       JAVASCRIPT PURO: CONFIGURAÇÃO, DATA, UTMs & INTERAÇÕES
   ====================================================================== -->
   <script>
     // =========================================================================
@@ -1312,7 +1294,6 @@
     const CHECKOUT_BASICO_URL = "https://syncpaycheckout.com/checkout/a36a751a-835b-4d3c-a3c9-90c29eab548d+a368a2cf-f83a-4ac2-ba1e-477f3283ac6c";   // R$ 17,90
     const CHECKOUT_COMPLETO_URL = "https://syncpaycheckout.com/checkout/a368a116-6a23-4f40-85f3-fd7891df2ecb+a368a2cf-f83a-4ac2-ba1e-477f3283ac6c"; // R$ 27,90
     const CHECKOUT_UPGRADE_URL = "https://syncpaycheckout.com/checkout/a36a73fe-ba58-4c8c-93dc-f0512674f58a+a368a2cf-f83a-4ac2-ba1e-477f3283ac6c";  // R$ 21,90 (pop-up de upgrade)
-    const META_PIXEL_ID = "1140689912113974"; // Inicializado no <head> com PageView único e InitiateCheckout no clique
 
     // =========================================================================
     // 2. VERIFICAÇÃO DE IMAGENS FALLBACK
@@ -1340,30 +1321,7 @@
     }
 
     // =========================================================================
-    // 4. META PIXEL (PageView no <head> + InitiateCheckout SOMENTE no clique final)
-    // =========================================================================
-    let checkoutClickLock = false;
-
-    function initMetaPixel() {
-      // Meta Pixel inicializado globalmente no <head> sem duplicar PageView.
-    }
-
-    function trackInitiateCheckoutOnce(planKey) {
-      const meta = {
-        completo: { value: 27.90, content_name: "+140 Diagnósticos Split - Plano Completo" },
-        upgrade: { value: 21.90, content_name: "+140 Diagnósticos Split - Upgrade Plano Completo" },
-        basico: { value: 17.90, content_name: "+140 Diagnósticos Split - Plano Básico PDF" }
-      }[planKey] || { value: 27.90, content_name: "+140 Diagnósticos Split" };
-
-      window.fbq?.("track", "InitiateCheckout", {
-        currency: "BRL",
-        value: meta.value,
-        content_name: meta.content_name
-      });
-    }
-
-    // =========================================================================
-    // 5. CAPTURA E REPASSE DE UTMs (utm_*, src, sck) NOS CHECKOUTS
+    // 4. CAPTURA E REPASSE DE UTMs (utm_*, src, sck) NOS CHECKOUTS
     // =========================================================================
     const TRACKED_PARAMS = [
       "utm_source",
@@ -1420,18 +1378,6 @@
 
         const finalUrl = appendUtmsToUrl(baseUrl, captured);
         anchor.setAttribute("href", finalUrl);
-
-        // Sem delay artificial no redirecionamento: dispara InitiateCheckout e navega imediatamente
-        anchor.addEventListener("click", (event) => {
-          if (checkoutClickLock) {
-            event.preventDefault();
-            return;
-          }
-          checkoutClickLock = true;
-          setTimeout(() => { checkoutClickLock = false; }, 1500);
-
-          trackInitiateCheckoutOnce(planKey);
-        });
       });
     }
 
@@ -1860,7 +1806,6 @@
     document.addEventListener("DOMContentLoaded", () => {
       renderDynamicDate();
       verifyLoadedImages();
-      initMetaPixel();
       setupCheckoutLinks();
       setupCarousels();
       setupModals();
