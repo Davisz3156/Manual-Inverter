@@ -1,0 +1,1869 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>+140 Diagnósticos Split &amp; Inverter — App de Busca Rápida + Manual PDF</title>
+  <meta name="description"
+    content="+140 diagnósticos prontos em um App com busca e filtros no celular + PDF em A4 para identificar o defeito do Split em segundos — sem trocar peça no chute." />
+  <meta name="theme-color" content="#081E38" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Digite o sintoma no celular e descubra o defeito do Split em segundos" />
+  <meta property="og:description"
+    content="+140 diagnósticos prontos em um App com busca e filtros no celular + PDF em A4 para consultar com o aparelho aberto na sua frente." />
+
+  <!-- Favicon SVG leve -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23081E38'/%3E%3Cpath d='M35 12L18 35h13l-2 17 17-23H33l2-17z' fill='%2318A957' stroke='%23FFFFFF' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Plus Jakarta Sans (800) & Inter (400/500/600) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
+    rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#081E38',
+            cream: '#F5EFE6',
+            cta: {
+              DEFAULT: '#18A957',
+              hover: '#148F49'
+            },
+            highlight: '#FBBF24',
+            urgency: '#E67E22'
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+
+    function showFallback(img) {
+      if (!img) return;
+      img.classList.add("hidden");
+      if (img.nextElementSibling) {
+        img.nextElementSibling.classList.remove("hidden");
+        img.nextElementSibling.classList.add("flex");
+      }
+    }
+  </script>
+
+  <style>
+    html,
+    body {
+      overflow-x: hidden;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #081E38;
+      color: #0F172A;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    .font-display {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-[#18A957] selection:text-white">
+
+  <!-- =====================================================================
+       1. FAIXA DE TOPO
+  ====================================================================== -->
+  <div class="w-full bg-[#E67E22] py-2 px-3 text-center">
+    <p class="text-[11px] font-bold uppercase tracking-wide text-white leading-tight">
+      ⚡ OFERTA ESPECIAL DISPONÍVEL APENAS HOJE <span id="dynamic-date"></span>
+    </p>
+  </div>
+
+  <!-- =====================================================================
+       2. DOBRA 1 — HERO (COLUNA ÚNICA CENTRALIZADA)
+  ====================================================================== -->
+  <header class="bg-[#081E38] text-white">
+    <div class="max-w-[560px] mx-auto px-4 py-10 text-center">
+      <span class="bg-[#F5EFE6] text-[#081E38] text-[11px] font-bold px-3.5 py-1 rounded-full inline-block mb-4">
+        App de Busca Rápida + Manual Imprimível • Split &amp; Inverter
+      </span>
+
+      <h1 class="font-display text-[28px] sm:text-[38px] font-extrabold text-white leading-[1.12] tracking-tight">
+        Digite o sintoma no celular e descubra o defeito do Split <span class="text-[#FBBF24]">em segundos — sem trocar
+          peça no chute</span>
+      </h1>
+
+      <p class="text-[13px] sm:text-[15px] text-slate-200 mt-3 max-w-[460px] mx-auto leading-snug">
+        +140 diagnósticos prontos em um App com busca e filtros no celular + PDF em A4 para consultar com o aparelho
+        aberto na sua frente.
+      </p>
+
+      <!-- IMAGEM DO BANNER PRINCIPAL (1200x896) -->
+      <div class="my-6 w-full max-w-[480px] mx-auto aspect-[1200/896]">
+        <img src="./assets/hero.webp"
+          alt="Kit +140 Diagnósticos para Ar-Condicionado Split e Inverter com App de Busca Rápida e 6 Bônus"
+          width="1200" height="896" loading="eager" fetchpriority="high"
+          class="w-full h-full object-contain rounded-xl shadow-2xl" onerror="showFallback(this)" />
+        <div
+          class="hidden w-full h-full rounded-xl border border-dashed border-white/30 bg-white/5 flex-col items-center justify-center p-4 text-center">
+          <span class="text-[12px] font-mono font-semibold text-slate-200">./assets/hero.webp</span>
+          <span class="text-[11px] text-slate-400 mt-1">1200×896</span>
+        </div>
+      </div>
+
+      <!-- 2 Parágrafos curtos -->
+      <div class="text-[13px] sm:text-[14px] text-slate-200 leading-relaxed space-y-3 max-w-[500px] mx-auto">
+        <p>
+          Trabalho técnico você já domina. O que trava o atendimento é perder tempo na dúvida — abrir a evaporadora,
+          medir tudo e ainda ficar entre sensor, capacitor, placa ou gás. Aí você sai de perto do aparelho pra caçar
+          vídeo no YouTube, folhear PDF gigante no celular ou esperar resposta em grupo de WhatsApp.
+        </p>
+        <p>
+          Aqui você resolve isso em segundos. Você digita o sintoma no App de busca rápida — ou abre a versão em PDF — e
+          cai direto no diagnóstico pronto: causas mais prováveis, ordem exata de verificação e o que confirmar antes de
+          condenar qualquer peça.
+        </p>
+      </div>
+
+      <!-- 5 Bullets curtos -->
+      <ul class="mt-5 space-y-2 text-left max-w-[460px] mx-auto text-[13px] text-slate-100">
+        <li class="flex items-start gap-2">
+          <span class="text-[#18A957] font-bold shrink-0">✓</span>
+          <span>Mais de 140 diagnósticos organizados por sintoma e por sistema</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="text-[#18A957] font-bold shrink-0">✓</span>
+          <span>App de busca rápida no celular e no PC para abrir o diagnóstico certo em segundos</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="text-[#18A957] font-bold shrink-0">✓</span>
+          <span>Sintoma, causas prováveis, verificações na ordem e próximo passo na mesma tela</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="text-[#18A957] font-bold shrink-0">✓</span>
+          <span>Organizado por sintoma e por sistema, não por marca — vale para qualquer Split</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="text-[#18A957] font-bold shrink-0">✓</span>
+          <span>Versão no App (celular/PC) + PDF imprimível em A4, com acesso vitalício</span>
+        </li>
+      </ul>
+
+      <a href="#planos"
+        class="mt-6 inline-block bg-[#18A957] hover:bg-[#148F49] text-white font-bold text-sm px-8 py-3.5 rounded-full shadow-lg transition">
+        QUERO OS 140 DIAGNÓSTICOS
+      </a>
+
+      <p class="text-[11px] text-slate-300 mt-2.5">
+        ⚡ Você recebe tudo na hora, direto no seu WhatsApp e no seu e-mail
+      </p>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================================
+         3. DOBRA 2 — FOTO REAL EM CAMPO (FUNDO #F5EFE6)
+    ==================================================================== -->
+    <section class="bg-[#F5EFE6] py-12 px-4 text-center">
+      <h2
+        class="font-display text-2xl sm:text-3xl font-extrabold text-[#081E38] max-w-[520px] mx-auto leading-tight mb-6">
+        VEJA COMO SÃO OS DIAGNÓSTICOS QUE VOCÊ VAI RECEBER
+      </h2>
+
+      <div class="max-w-[340px] mx-auto aspect-[850/1066] rounded-2xl overflow-hidden shadow-xl">
+        <img src="./assets/foto-campo-celular.webp"
+          alt="Técnico segurando celular com diagnóstico Liga mas não gela aberto na frente do ar-condicionado Split"
+          width="850" height="1066" loading="lazy" decoding="async" class="w-full h-full object-cover"
+          onerror="showFallback(this)" />
+        <div
+          class="hidden w-full h-full rounded-2xl border border-dashed border-slate-400/70 bg-white/70 flex-col items-center justify-center p-4 text-center">
+          <span class="text-[12px] font-mono font-semibold text-[#081E38]">./assets/foto-campo-celular.webp</span>
+          <span class="text-[11px] text-slate-500 mt-1">850×1066</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         4. DOBRA 3 — CARROSSEL INTERATIVO + 4 CAIXINHAS + CHAMADA ESCURA
+    ==================================================================== -->
+    <section>
+      <!-- Faixa 1: Carrossel 1 Contínuo (Diagnósticos 01 a 05 -> esquerda) -->
+      <div class="bg-[#081E38] py-8 sm:py-10">
+        <div id="carousel-1-wrapper"
+          class="overflow-hidden relative w-full touch-pan-y cursor-grab active:cursor-grabbing select-none"
+          aria-label="Galeria contínua de diagnósticos 1 a 5">
+          <div id="carousel-1" class="marquee-track flex w-max items-stretch">
+            <div class="marquee-group flex items-stretch gap-4 sm:gap-5 pr-4 sm:pr-5">
+              <div class="w-[296px] sm:w-[320px] md:w-[340px] lg:w-[356px] aspect-[3/4] shrink-0">
+                <button type="button" data-zoom-index="0" aria-label="Ampliar Diagnóstico D-001: Liga, mas não gela"
+                  class="group relative w-full h-full rounded-2xl overflow-hidden bg-white shadow-md hover:shadow-xl transition-shadow cursor-zoom-in block focus:outline-none focus:ring-2 focus:ring-[#18A957]">
+                  <img src="./assets/diagnostico-01.webp" alt="Diagnóstico D-001: Liga, mas não gela — Split e Inverter"
+                    width="896" height="1200" loading="lazy" decoding="async" draggable="false"
+                    class="w-full h-full object-contain block" />
+                  <span
+                    class="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#081E38]/90 text-white text-[11px] font-bold shadow pointer-events-none">🔍
+                    Ampliar</span>
+                </button>
+              </div>
+
+              <div class="w-[296px] sm:w-[320px] md:w-[340px] lg:w-[356px] aspect-[3/4] shrink-0">
+                <button type="button" data-zoom-index="1"
+                  aria-label="Ampliar Diagnóstico D-002: Gela pouco no calor do dia"
+                  class="group relative w-full h-full rounded-2xl overflow-hidden bg-white shadow-md hover:shadow-xl transition-shadow cursor-zoom-in block focus:outline-none focus:ring-2 focus:ring-[#18A957]">
+                  <img src="./assets/diagnostico-02.webp"
+                    alt="Diagnóstico D-002: Gela pouco no calor do dia — Troca Térmica" width="896" height="1200"
+                    loading="lazy" decoding="async" draggable="false" class="w-full h-full object-contain block" />
+                  <span
+                    class="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#081E38]/90 text-white text-[11px] font-bold shadow pointer-events-none">🔍
+                    Ampliar</span>
+                </button>
+              </div>
+
+              <div class="w-[296px] sm:w-[320px] md:w-[340px] lg:w-[356px] aspect-[3/4] shrink-0">
+                <button type="button" data-zoom-index="2"
+                  aria-label="Ampliar Diagnóstico D-003: Ar sai frio, ambiente não esfria"
+                  class="group relative w-full h-full rounded-2xl overflow-hidden bg-white shadow-md hover:shadow-xl transition-shadow cursor-zoom-in block focus:outline-none focus:ring-2 focus:ring-[#18A957]">
+                  <img src="./assets/diagnostico-03.webp"
+                    alt="Diagnóstico D-003: Ar sai frio, ambiente não esfria — Ventilação e Carga" width="896"
+                    height="1200" loading="lazy" decoding="async" draggable="false"
+                    class="w-full h-full object-contain block" />
+                  <span
+                    class="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#081E38]/90 text-white text-[11px] font-bold shadow pointer-events-none">🔍
+                    Ampliar</span>
+                </button>
+              </div>
+
+              <div class="w-[296px] sm:w-[320px] md:w-[340px] lg:w-[356px] aspect-[3/4] shrink-0">
+                <button type="button" data-zoom-index="3"
+                  aria-label="Ampliar Diagnóstico D-015: Compressor liga e desarma"
+                  class="group relative w-full h-full rounded-2xl overflow-hidden bg-white shadow-md hover:shadow-xl transition-shadow cursor-zoom-in block focus:outline-none focus:ring-2 focus:ring-[#18A957]">
+                  <img src="./assets/diagnostico-04.webp"
+                    alt="Diagnóstico D-015: Compressor liga e desarma — Elétrica e Partida" width="896" height="1200"
+                    loading="lazy" decoding="async" draggable="false" class="w-full h-full object-contain block" />
+                  <span
+                    class="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#081E38]/90 text-white text-[11px] font-bold shadow pointer-events-none">🔍
+                    Ampliar</span>
+                </button>
+              </div>
+
+              <div class="w-[296px] sm:w-[320px] md:w-[340px] lg:w-[356px] aspect-[3/4] shrink-0">
+                <button type="button" data-zoom-index="4"
+                  aria-label="Ampliar Diagnóstico D-024: Disjuntor desarma ao ligar"
+                  class="group relative w-full h-full rounded-2xl overflow-hidden bg-white shadow-md hover:shadow-xl transition-shadow cursor-zoom-in block focus:outline-none focus:ring-2 focus:ring-[#18A957]">
+                  <img src="./assets/diagnostico-05.webp" alt="Diagnóstico D-024: Disjuntor desarma ao ligar — Elétrica"
+                    width="896" height="1200" loading="lazy" decoding="async" draggable="false"
+                    class="w-full h-full object-contain block" />
+                  <span
+                    class="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#081E38]/90 text-white text-[11px] font-bold shadow pointer-events-none">🔍
+                    Ampliar</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="text-[11px] text-slate-300 text-center mt-4 px-4">
+          Toque em qualquer diagnóstico para ampliar em tela cheia
+        </p>
+      </div>
+
+      <!-- Bloco Central: 4 Pilares (Fundo #F5EFE6) -->
+      <div class="bg-[#F5EFE6] py-12 sm:py-14 px-4">
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#081E38] text-center mb-8 tracking-tight">
+          OS +140 DIAGNÓSTICOS POSSUEM:
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5 max-w-4xl mx-auto">
+          <!-- Card 1: Prancheta / Ficha Técnica -->
+          <div class="bg-white rounded-2xl shadow-sm p-5 md:p-6 flex items-center gap-4">
+            <svg viewBox="0 0 48 48" aria-hidden="true" class="w-10 h-10 sm:w-11 sm:h-11 shrink-0 drop-shadow-sm">
+              <defs>
+                <linearGradient id="icon-board" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#D97706" />
+                  <stop offset="100%" stop-color="#92400E" />
+                </linearGradient>
+                <linearGradient id="icon-clip" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#E2E8F0" />
+                  <stop offset="100%" stop-color="#94A3B8" />
+                </linearGradient>
+              </defs>
+              <rect x="8" y="8" width="32" height="36" rx="5" fill="url(#icon-board)" />
+              <rect x="12" y="12" width="24" height="28" rx="2.5" fill="#FFFFFF" />
+              <rect x="17" y="5" width="14" height="7" rx="2.5" fill="url(#icon-clip)" />
+              <circle cx="24" cy="7.5" r="1.4" fill="#475569" />
+              <path d="M16 20l2 2 3.5-3.5" fill="none" stroke="#18A957" stroke-width="2.2" stroke-linecap="round"
+                stroke-linejoin="round" />
+              <rect x="23.5" y="19" width="9" height="2.4" rx="1.2" fill="#0EA5E9" />
+              <path d="M16 27l2 2 3.5-3.5" fill="none" stroke="#18A957" stroke-width="2.2" stroke-linecap="round"
+                stroke-linejoin="round" />
+              <rect x="23.5" y="26" width="9" height="2.4" rx="1.2" fill="#94A3B8" />
+              <path d="M16 34l2 2 3.5-3.5" fill="none" stroke="#18A957" stroke-width="2.2" stroke-linecap="round"
+                stroke-linejoin="round" />
+              <rect x="23.5" y="33" width="7" height="2.4" rx="1.2" fill="#CBD5E1" />
+            </svg>
+            <p class="text-[14px] sm:text-[14.5px] text-slate-800 leading-relaxed text-left">
+              Um defeito inteiro em uma imagem só: sintoma observado, causas prováveis, verificações na ordem e próximo
+              passo.
+            </p>
+          </div>
+
+          <!-- Card 2: Celular / App -->
+          <div class="bg-white rounded-2xl shadow-sm p-5 md:p-6 flex items-center gap-4">
+            <svg viewBox="0 0 48 48" aria-hidden="true" class="w-10 h-10 sm:w-11 sm:h-11 shrink-0 drop-shadow-sm">
+              <defs>
+                <linearGradient id="icon-phone-body" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#334155" />
+                  <stop offset="100%" stop-color="#0F172A" />
+                </linearGradient>
+                <linearGradient id="icon-phone-screen" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#38BDF8" />
+                  <stop offset="100%" stop-color="#0284C7" />
+                </linearGradient>
+              </defs>
+              <rect x="12" y="4" width="24" height="40" rx="5.5" fill="url(#icon-phone-body)" />
+              <rect x="14.5" y="7.5" width="19" height="31" rx="3" fill="url(#icon-phone-screen)" />
+              <rect x="20.5" y="5.3" width="7" height="1.4" rx="0.7" fill="#64748B" />
+              <rect x="17" y="11" width="14" height="4.5" rx="2" fill="#FFFFFF" fill-opacity="0.95" />
+              <circle cx="19.5" cy="13.2" r="1.1" fill="#0284C7" />
+              <rect x="17" y="18" width="14" height="8.5" rx="2" fill="#FFFFFF" fill-opacity="0.9" />
+              <rect x="19" y="20" width="8" height="2" rx="1" fill="#18A957" />
+              <rect x="19" y="23.2" width="10" height="1.8" rx="0.9" fill="#94A3B8" />
+              <rect x="17" y="28.5" width="14" height="6" rx="1.8" fill="#E0F2FE" />
+              <circle cx="24" cy="41.2" r="1.6" fill="#94A3B8" />
+            </svg>
+            <p class="text-[14px] sm:text-[14.5px] text-slate-800 leading-relaxed text-left">
+              <strong class="font-bold text-[#081E38]">App com busca e filtros no celular:</strong> digite o sintoma ou
+              a peça e caia direto no diagnóstico certo sem ficar rolando PDF.
+            </p>
+          </div>
+
+          <!-- Card 3: Impressora -->
+          <div class="bg-white rounded-2xl shadow-sm p-5 md:p-6 flex items-center gap-4">
+            <svg viewBox="0 0 48 48" aria-hidden="true" class="w-10 h-10 sm:w-11 sm:h-11 shrink-0 drop-shadow-sm">
+              <defs>
+                <linearGradient id="icon-printer-top" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#60A5FA" />
+                  <stop offset="100%" stop-color="#2563EB" />
+                </linearGradient>
+                <linearGradient id="icon-printer-body" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#475569" />
+                  <stop offset="100%" stop-color="#1E293B" />
+                </linearGradient>
+              </defs>
+              <rect x="14" y="6" width="20" height="11" rx="2" fill="#E2E8F0" />
+              <rect x="16" y="8" width="16" height="8" rx="1" fill="#FFFFFF" />
+              <rect x="6" y="15" width="36" height="18" rx="4.5" fill="url(#icon-printer-body)" />
+              <rect x="6" y="15" width="36" height="6" rx="3" fill="url(#icon-printer-top)" />
+              <circle cx="36.5" cy="18" r="1.5" fill="#4ADE80" />
+              <rect x="12" y="26" width="24" height="3" rx="1.5" fill="#0F172A" />
+              <rect x="14" y="27.5" width="20" height="14.5" rx="2" fill="#FFFFFF" stroke="#CBD5E1"
+                stroke-width="1.2" />
+              <rect x="17" y="31" width="14" height="2.2" rx="1.1" fill="#0EA5E9" />
+              <rect x="17" y="35" width="11" height="2" rx="1" fill="#94A3B8" />
+              <rect x="17" y="38.5" width="8" height="1.8" rx="0.9" fill="#CBD5E1" />
+            </svg>
+            <p class="text-[14px] sm:text-[14.5px] text-slate-800 leading-relaxed text-left">
+              Versão digital para consultar no atendimento e versão em A4 pronta para imprimir e deixar na maleta.
+            </p>
+          </div>
+
+          <!-- Card 4: Calendário -->
+          <div class="bg-white rounded-2xl shadow-sm p-5 md:p-6 flex items-center gap-4">
+            <svg viewBox="0 0 48 48" aria-hidden="true" class="w-10 h-10 sm:w-11 sm:h-11 shrink-0 drop-shadow-sm">
+              <defs>
+                <linearGradient id="icon-cal-top" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#FB7185" />
+                  <stop offset="100%" stop-color="#E11D48" />
+                </linearGradient>
+              </defs>
+              <rect x="7" y="9" width="34" height="33" rx="5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+              <path d="M7 14a5 5 0 0 1 5-5h24a5 5 0 0 1 5 5v5H7v-5z" fill="url(#icon-cal-top)" />
+              <rect x="14.5" y="5" width="3.5" height="7" rx="1.75" fill="#CBD5E1" />
+              <rect x="30" y="5" width="3.5" height="7" rx="1.75" fill="#CBD5E1" />
+              <rect x="12" y="23" width="5.5" height="4.5" rx="1.2" fill="#CBD5E1" />
+              <rect x="21.2" y="23" width="5.5" height="4.5" rx="1.2" fill="#CBD5E1" />
+              <rect x="30.5" y="23" width="5.5" height="4.5" rx="1.2" fill="#CBD5E1" />
+              <rect x="12" y="30.5" width="5.5" height="4.5" rx="1.2" fill="#CBD5E1" />
+              <rect x="21.2" y="30.5" width="5.5" height="4.5" rx="1.2" fill="#CBD5E1" />
+              <circle cx="33.5" cy="33" r="5" fill="#18A957" />
+              <path d="M31.3 33l1.5 1.5 3-3" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+            <p class="text-[14px] sm:text-[14.5px] text-slate-800 leading-relaxed text-left">
+              Acesso imediato, sem mensalidade e vitalício para usar em todos os atendimentos.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Faixa 3: Carrossel 2 Contínuo (Diagnósticos 06 a 10 -> direita) -->
+      <div class="bg-[#081E38] py-8 sm:py-10">
+        <div id="carousel-2-wrapper"
+          class="overflow-hidden relative w-full touch-pan-y cursor-grab active:cursor-grabbing select-none"
+          aria-label="Galeria contínua de diagnósticos 6 a 10">
+          <div id="carousel-2" class="marquee-track flex w-max items-stretch">
+            <div class="marquee-group flex items-stretch gap-4 sm:gap-5 pr-4 sm:pr-5">
+              <div class="w-[296px] sm:w-[320px] md:w-[340px] lg:w-[356px] aspect-[3/4] shrink-0">
+                <button type="button" data-zoom-index="5"
+                  aria-label="Ampliar Diagnóstico D-031: Ventilador da condensadora não gira"
+                  class="group relative w-full h-full rounded-2xl overflow-hidden bg-white shadow-md hover:shadow-xl transition-shadow cursor-zoom-in block focus:outline-none focus:ring-2 focus:ring-[#18A957]">
+                  <img src="./assets/diagnostico-06.webp"
+                    alt="Diagnóstico D-031: Ventilador da condensadora não gira — Elétrica e Ventilação" width="1280"
+                    height="1714" loading="lazy" decoding="async" draggable="false"
+                    class="w-full h-full object-contain block" />
+                  <span
+                    class="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#081E38]/90 text-white text-[11px] font-bold shadow pointer-events-none">🔍
+                    Ampliar</span>
+                </button>
+              </div>
+
+              <div class="w-[296px] sm:w-[320px] md:w-[340px] lg:w-[356px] aspect-[3/4] shrink-0">
+                <button type="button" data-zoom-index="6"
+                  aria-label="Ampliar Diagnóstico D-042: Pinga água dentro do ambiente"
+                  class="group relative w-full h-full rounded-2xl overflow-hidden bg-white shadow-md hover:shadow-xl transition-shadow cursor-zoom-in block focus:outline-none focus:ring-2 focus:ring-[#18A957]">
+                  <img src="./assets/diagnostico-07.webp"
+                    alt="Diagnóstico D-042: Pinga água dentro do ambiente — Drenagem" width="896" height="1200"
+                    loading="lazy" decoding="async" draggable="false" class="w-full h-full object-contain block" />
+                  <span
+                    class="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#081E38]/90 text-white text-[11px] font-bold shadow pointer-events-none">🔍
+                    Ampliar</span>
+                </button>
+              </div>
+
+              <div class="w-[296px] sm:w-[320px] md:w-[340px] lg:w-[356px] aspect-[3/4] shrink-0">
+                <button type="button" data-zoom-index="7"
+                  aria-label="Ampliar Diagnóstico D-048: Serpentina congelando na evaporadora"
+                  class="group relative w-full h-full rounded-2xl overflow-hidden bg-white shadow-md hover:shadow-xl transition-shadow cursor-zoom-in block focus:outline-none focus:ring-2 focus:ring-[#18A957]">
+                  <img src="./assets/diagnostico-08.webp"
+                    alt="Diagnóstico D-048: Serpentina congelando na evaporadora — Refrigeração" width="896"
+                    height="1200" loading="lazy" decoding="async" draggable="false"
+                    class="w-full h-full object-contain block" />
+                  <span
+                    class="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#081E38]/90 text-white text-[11px] font-bold shadow pointer-events-none">🔍
+                    Ampliar</span>
+                </button>
+              </div>
+
+              <div class="w-[296px] sm:w-[320px] md:w-[340px] lg:w-[356px] aspect-[3/4] shrink-0">
+                <button type="button" data-zoom-index="8"
+                  aria-label="Ampliar Diagnóstico D-061: Barulho e vibração na evaporadora"
+                  class="group relative w-full h-full rounded-2xl overflow-hidden bg-white shadow-md hover:shadow-xl transition-shadow cursor-zoom-in block focus:outline-none focus:ring-2 focus:ring-[#18A957]">
+                  <img src="./assets/diagnostico-09.webp"
+                    alt="Diagnóstico D-061: Barulho e vibração na evaporadora — Ventilação" width="896" height="1200"
+                    loading="lazy" decoding="async" draggable="false" class="w-full h-full object-contain block" />
+                  <span
+                    class="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#081E38]/90 text-white text-[11px] font-bold shadow pointer-events-none">🔍
+                    Ampliar</span>
+                </button>
+              </div>
+
+              <div class="w-[296px] sm:w-[320px] md:w-[340px] lg:w-[356px] aspect-[3/4] shrink-0">
+                <button type="button" data-zoom-index="9"
+                  aria-label="Ampliar Diagnóstico D-095: Display apagado ou sem comunicação"
+                  class="group relative w-full h-full rounded-2xl overflow-hidden bg-white shadow-md hover:shadow-xl transition-shadow cursor-zoom-in block focus:outline-none focus:ring-2 focus:ring-[#18A957]">
+                  <img src="./assets/diagnostico-10.webp"
+                    alt="Diagnóstico D-095: Display apagado ou sem comunicação — Placas Inverter" width="1280"
+                    height="1714" loading="lazy" decoding="async" draggable="false"
+                    class="w-full h-full object-contain block" />
+                  <span
+                    class="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#081E38]/90 text-white text-[11px] font-bold shadow pointer-events-none">🔍
+                    Ampliar</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="text-[11px] text-slate-300 text-center mt-4 px-4">
+          Toque em qualquer diagnóstico para ampliar em tela cheia
+        </p>
+      </div>
+
+      <!-- Faixa 4: Chamada de Impacto -->
+      <div class="bg-[#081E38] py-12 px-4 border-t border-white/10">
+        <div class="max-w-[520px] mx-auto text-center">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-orange-400">
+            APROVEITE A OFERTA POR TEMPO LIMITADO
+          </p>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white leading-tight mt-2">
+            Quantas peças você ainda vai trocar antes de ter certeza do que era o defeito?
+          </h2>
+          <a href="#planos"
+            class="mt-5 inline-block bg-[#18A957] hover:bg-[#148F49] text-white font-bold text-sm px-8 py-3.5 rounded-full shadow-lg transition">
+            QUERO ACESSAR AGORA
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         5. DOBRA 4 — PARA QUEM É (FUNDO #FFFFFF)
+    ==================================================================== -->
+    <section class="bg-white py-12 px-4">
+      <h2
+        class="font-display text-2xl sm:text-3xl font-extrabold text-[#081E38] text-center max-w-[560px] mx-auto mb-8 leading-tight">
+        ESTE MATERIAL É IDEAL PARA VOCÊ QUE DESEJA
+      </h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5 max-w-[740px] mx-auto">
+        <div class="border border-emerald-200 bg-emerald-50/30 rounded-xl p-4">
+          <h3 class="font-display text-[13px] font-extrabold text-[#081E38] mb-1.5">
+            <span class="text-[#18A957]">✓</span> PARAR DE DIAGNOSTICAR NO CHUTE
+          </h3>
+          <p class="text-[12.5px] text-slate-600 leading-relaxed">
+            Ter um caminho definido para seguir em cada sintoma, em vez de ir trocando peça até o aparelho voltar a
+            funcionar.
+          </p>
+        </div>
+
+        <div class="border border-emerald-200 bg-emerald-50/30 rounded-xl p-4">
+          <h3 class="font-display text-[13px] font-extrabold text-[#081E38] mb-1.5">
+            <span class="text-[#18A957]">✓</span> SABER POR ONDE COMEÇAR
+          </h3>
+          <p class="text-[12.5px] text-slate-600 leading-relaxed">
+            Pesquisar o sintoma que você está vendo e já ter a primeira verificação na frente, sem perder tempo.
+          </p>
+        </div>
+
+        <div class="border border-emerald-200 bg-emerald-50/30 rounded-xl p-4">
+          <h3 class="font-display text-[13px] font-extrabold text-[#081E38] mb-1.5">
+            <span class="text-[#18A957]">✓</span> CONFIRMAR ANTES DE TROCAR O COMPONENTE
+          </h3>
+          <p class="text-[12.5px] text-slate-600 leading-relaxed">
+            Fazer as verificações que descartam as outras causas antes de condenar placa, capacitor, sensor ou
+            compressor.
+          </p>
+        </div>
+
+        <div class="border border-emerald-200 bg-emerald-50/30 rounded-xl p-4">
+          <h3 class="font-display text-[13px] font-extrabold text-[#081E38] mb-1.5">
+            <span class="text-[#18A957]">✓</span> NÃO PARAR O ATENDIMENTO PARA PROCURAR VÍDEO
+          </h3>
+          <p class="text-[12.5px] text-slate-600 leading-relaxed">
+            Resolver a dúvida no celular em segundos, sem depender de YouTube, grupo de WhatsApp ou ligação.
+          </p>
+        </div>
+
+        <div class="border border-emerald-200 bg-emerald-50/30 rounded-xl p-4">
+          <h3 class="font-display text-[13px] font-extrabold text-[#081E38] mb-1.5">
+            <span class="text-[#18A957]">✓</span> FALAR COM SEGURANÇA NA FRENTE DO CLIENTE
+          </h3>
+          <p class="text-[12.5px] text-slate-600 leading-relaxed">
+            Explicar o que está acontecendo e o que precisa ser feito com base em verificação, não em suposição.
+          </p>
+        </div>
+
+        <div class="border border-emerald-200 bg-emerald-50/30 rounded-xl p-4">
+          <h3 class="font-display text-[13px] font-extrabold text-[#081E38] mb-1.5">
+            <span class="text-[#18A957]">✓</span> FECHAR O ATENDIMENTO MAIS RÁPIDO
+          </h3>
+          <p class="text-[12.5px] text-slate-600 leading-relaxed">
+            Reduzir o tempo perdido em tentativa e erro e deixar espaço na agenda para encaixar o próximo serviço.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         6. DOBRA 5 — TUDO O QUE VOCÊ VAI RECEBER (FUNDO #F5EFE6)
+    ==================================================================== -->
+    <section class="bg-[#F5EFE6] py-12 px-4">
+      <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#081E38] text-center mb-6">
+        TUDO O QUE VOCÊ VAI RECEBER
+      </h2>
+
+      <div class="bg-[#081E38] max-w-[560px] mx-auto rounded-2xl p-6 sm:p-8 text-white">
+        <div class="text-center">
+          <span class="inline-block bg-[#18A957] text-white text-[11px] font-bold px-3 py-1 rounded-full">
+            ⚡ ACESSO IMEDIATO
+          </span>
+          <h3 class="font-display text-xl sm:text-2xl font-extrabold text-center mt-3 leading-tight">
+            TUDO FOI ORGANIZADO PARA SER CONSULTADO NO MEIO DO ATENDIMENTO.
+          </h3>
+          <p class="text-xs sm:text-[13px] text-slate-300 text-center mt-2 mb-5">
+            Você filtra o sintoma no App ou abre o índice no PDF e consulta o diagnóstico com o aparelho aberto na sua
+            frente.
+          </p>
+        </div>
+
+        <!-- IMAGEM DO BUNDLE COMPLETO (1200x896) -->
+        <div class="mb-6 w-full max-w-[440px] mx-auto aspect-[1200/896]">
+          <img src="./assets/hero.webp"
+            alt="Kit Completo +140 Diagnósticos Split &amp; Inverter com App de Busca Rápida e 6 Bônus" width="1200"
+            height="896" loading="lazy" decoding="async" class="w-full h-full object-contain rounded-xl"
+            onerror="showFallback(this)" />
+          <div
+            class="hidden w-full h-full rounded-xl border border-dashed border-white/30 bg-white/5 flex-col items-center justify-center p-4 text-center">
+            <span class="text-[12px] font-mono font-semibold text-slate-200">./assets/hero.webp</span>
+            <span class="text-[11px] text-slate-400 mt-1">1200×896</span>
+          </div>
+        </div>
+
+        <!-- Lista Vertical com Divisória -->
+        <ul class="divide-y divide-white/10 text-[13px] text-slate-100">
+          <li class="py-2.5 flex items-start gap-2.5">
+            <span class="text-[#18A957] font-bold shrink-0">✓</span>
+            <span>Mais de 140 diagnósticos visuais de defeitos em ar-condicionado Split</span>
+          </li>
+          <li class="py-2.5 flex items-start gap-2.5">
+            <span class="text-[#18A957] font-bold shrink-0">✓</span>
+            <span>App de Busca e Filtros no Celular (pesquise o sintoma e caia direto no diagnóstico pronto)</span>
+          </li>
+          <li class="py-2.5 flex items-start gap-2.5">
+            <span class="text-[#18A957] font-bold shrink-0">✓</span>
+            <span>Bloco 1, não gela ou gela pouco: baixa capacidade, sujeira, restrição, falta de gás, compressor que
+              não parte</span>
+          </li>
+          <li class="py-2.5 flex items-start gap-2.5">
+            <span class="text-[#18A957] font-bold shrink-0">✓</span>
+            <span>Bloco 2, não liga ou desliga sozinho: alimentação, proteções, comando, sensores e desligamento
+              intermitente</span>
+          </li>
+          <li class="py-2.5 flex items-start gap-2.5">
+            <span class="text-[#18A957] font-bold shrink-0">✓</span>
+            <span>Bloco 3, parte elétrica: capacitor, contatora, disjuntor desarmando, motores, cabo de
+              interligação</span>
+          </li>
+          <li class="py-2.5 flex items-start gap-2.5">
+            <span class="text-[#18A957] font-bold shrink-0">✓</span>
+            <span>Bloco 4, água e gelo: vazamento na parede, dreno, caimento, isolamento e congelamento da
+              evaporadora</span>
+          </li>
+          <li class="py-2.5 flex items-start gap-2.5">
+            <span class="text-[#18A957] font-bold shrink-0">✓</span>
+            <span>Bloco 5, ruídos e vibrações: turbina, hélice, mancal, fixação, tampas e compressor</span>
+          </li>
+          <li class="py-2.5 flex items-start gap-2.5">
+            <span class="text-[#18A957] font-bold shrink-0">✓</span>
+            <span>Bloco 6, comando e controle: controle remoto, display, teclas, comunicação entre unidades</span>
+          </li>
+          <li class="py-2.5 flex items-start gap-2.5">
+            <span class="text-[#18A957] font-bold shrink-0">✓</span>
+            <span>Bloco 7, códigos de erro: como ler o código, o que ele indica e o que verificar antes de condenar
+              peça</span>
+          </li>
+          <li class="py-2.5 flex items-start gap-2.5">
+            <span class="text-[#18A957] font-bold shrink-0">✓</span>
+            <span>Bloco 8, inverter: particularidades do diagnóstico em aparelhos com placa inverter</span>
+          </li>
+          <li class="py-2.5 flex items-start gap-2.5">
+            <span class="text-[#18A957] font-bold shrink-0">✓</span>
+            <span>Arquivos em alta resolução — versão no App (celular, tablet e PC) + PDF imprimível em A4</span>
+          </li>
+          <li class="py-2.5 flex items-start gap-2.5">
+            <span class="text-[#18A957] font-bold shrink-0">✓</span>
+            <span>Acesso imediato e vitalício a todo o material</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         7. DOBRA 6 — 6 BÔNUS EXCLUSIVOS (FUNDO #F5EFE6)
+    ==================================================================== -->
+    <section class="bg-[#F5EFE6] pb-14 px-4">
+      <div class="text-center">
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#081E38]">
+          E NÃO PARA POR AÍ… TEM MAIS!
+        </h2>
+        <p class="text-sm italic text-slate-600 mt-1">
+          Você também vai receber no Plano Completo...
+        </p>
+        <span class="mt-3 inline-block bg-[#E67E22] text-white text-[11px] font-bold px-3.5 py-1 rounded-full">
+          🎁 6 BÔNUS EXCLUSIVOS
+        </span>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-4 max-w-[780px] mx-auto mt-8">
+        <!-- Bônus 1 -->
+        <div
+          class="bg-[#FBF9F5] border border-stone-200 rounded-xl overflow-hidden flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="relative aspect-square bg-[#F5EFE6]/45 p-3">
+              <span
+                class="absolute top-2 right-2 z-10 bg-[#E67E22] text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
+                BÔNUS #1
+              </span>
+              <img src="./assets/bonus-01.webp" alt="Bônus 1: +40 Diagnósticos Extras de Defeitos Menos Frequentes"
+                width="650" height="650" loading="lazy" decoding="async" class="w-full h-full object-contain"
+                onerror="showFallback(this)" />
+              <div
+                class="hidden w-full h-full border border-dashed border-slate-300 bg-[#F5EFE6]/60 flex-col items-center justify-center p-3 text-center">
+                <span class="text-[11px] font-mono text-[#081E38] break-all">./assets/bonus-01.webp</span>
+                <span class="text-[10px] text-slate-500 mt-1">1:1</span>
+              </div>
+            </div>
+            <div class="p-3">
+              <h3 class="font-display text-[14px] font-bold text-[#081E38] leading-snug">
+                +40 Diagnósticos Extras de Defeitos Menos Frequentes
+              </h3>
+              <p class="text-[12px] text-slate-600 mt-1 leading-snug line-clamp-2">
+                Diagnósticos visuais prontos para defeitos incomuns no dia a dia.
+              </p>
+            </div>
+          </div>
+          <div class="bg-[#081E38] text-white text-[11px] font-bold px-3 py-2 text-center">
+            Valor: <del class="text-slate-400">R$ 37</del> <span class="text-[#18A957]">GRÁTIS</span>
+          </div>
+        </div>
+
+        <!-- Bônus 2 -->
+        <div
+          class="bg-[#FBF9F5] border border-stone-200 rounded-xl overflow-hidden flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="relative aspect-square bg-[#F5EFE6]/45 p-3">
+              <span
+                class="absolute top-2 right-2 z-10 bg-[#E67E22] text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
+                BÔNUS #2
+              </span>
+              <img src="./assets/bonus-02.webp" alt="Bônus 2: +30 Diagnósticos de Erros de Instalação" width="650"
+                height="650" loading="lazy" decoding="async" class="w-full h-full object-contain"
+                onerror="showFallback(this)" />
+              <div
+                class="hidden w-full h-full border border-dashed border-slate-300 bg-[#F5EFE6]/60 flex-col items-center justify-center p-3 text-center">
+                <span class="text-[11px] font-mono text-[#081E38] break-all">./assets/bonus-02.webp</span>
+                <span class="text-[10px] text-slate-500 mt-1">1:1</span>
+              </div>
+            </div>
+            <div class="p-3">
+              <h3 class="font-display text-[14px] font-bold text-[#081E38] leading-snug">
+                +30 Diagnósticos de Erros de Instalação
+              </h3>
+              <p class="text-[12px] text-slate-600 mt-1 leading-snug line-clamp-2">
+                Separe rápido o que é defeito do aparelho de erro na instalação.
+              </p>
+            </div>
+          </div>
+          <div class="bg-[#081E38] text-white text-[11px] font-bold px-3 py-2 text-center">
+            Valor: <del class="text-slate-400">R$ 37</del> <span class="text-[#18A957]">GRÁTIS</span>
+          </div>
+        </div>
+
+        <!-- Bônus 3 -->
+        <div
+          class="bg-[#FBF9F5] border border-stone-200 rounded-xl overflow-hidden flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="relative aspect-square bg-[#F5EFE6]/45 p-3">
+              <span
+                class="absolute top-2 right-2 z-10 bg-[#E67E22] text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
+                BÔNUS #3
+              </span>
+              <img src="./assets/bonus-03.webp" alt="Bônus 3: Guia Rápido de Ferramentas para Diagnóstico" width="650"
+                height="650" loading="lazy" decoding="async" class="w-full h-full object-contain"
+                onerror="showFallback(this)" />
+              <div
+                class="hidden w-full h-full border border-dashed border-slate-300 bg-[#F5EFE6]/60 flex-col items-center justify-center p-3 text-center">
+                <span class="text-[11px] font-mono text-[#081E38] break-all">./assets/bonus-03.webp</span>
+                <span class="text-[10px] text-slate-500 mt-1">1:1</span>
+              </div>
+            </div>
+            <div class="p-3">
+              <h3 class="font-display text-[14px] font-bold text-[#081E38] leading-snug">
+                Guia Rápido de Ferramentas para Diagnóstico
+              </h3>
+              <p class="text-[12px] text-slate-600 mt-1 leading-snug line-clamp-2">
+                Saiba qual ferramenta confirma cada teste antes de condenar peça.
+              </p>
+            </div>
+          </div>
+          <div class="bg-[#081E38] text-white text-[11px] font-bold px-3 py-2 text-center">
+            Valor: <del class="text-slate-400">R$ 37</del> <span class="text-[#18A957]">GRÁTIS</span>
+          </div>
+        </div>
+
+        <!-- Bônus 4 -->
+        <div
+          class="bg-[#FBF9F5] border border-stone-200 rounded-xl overflow-hidden flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="relative aspect-square bg-[#F5EFE6]/45 p-3">
+              <span
+                class="absolute top-2 right-2 z-10 bg-[#E67E22] text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
+                BÔNUS #4
+              </span>
+              <img src="./assets/bonus-04.webp"
+                alt="Bônus 4: Tabela de Pressões e Gases Refrigerantes R-22, R-410a e R-32" width="650" height="650"
+                loading="lazy" decoding="async" class="w-full h-full object-contain" onerror="showFallback(this)" />
+              <div
+                class="hidden w-full h-full border border-dashed border-slate-300 bg-[#F5EFE6]/60 flex-col items-center justify-center p-3 text-center">
+                <span class="text-[11px] font-mono text-[#081E38] break-all">./assets/bonus-04.webp</span>
+                <span class="text-[10px] text-slate-500 mt-1">1:1</span>
+              </div>
+            </div>
+            <div class="p-3">
+              <h3 class="font-display text-[14px] font-bold text-[#081E38] leading-snug">
+                Tabela de Pressões e Gases Refrigerantes para Consulta Rápida
+              </h3>
+              <p class="text-[12px] text-slate-600 mt-1 leading-snug line-clamp-2">
+                Faixas de referência de R22, R410A e R32 para checar no celular.
+              </p>
+            </div>
+          </div>
+          <div class="bg-[#081E38] text-white text-[11px] font-bold px-3 py-2 text-center">
+            Valor: <del class="text-slate-400">R$ 37</del> <span class="text-[#18A957]">GRÁTIS</span>
+          </div>
+        </div>
+
+        <!-- Bônus 5 -->
+        <div
+          class="bg-[#FBF9F5] border border-stone-200 rounded-xl overflow-hidden flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="relative aspect-square bg-[#F5EFE6]/45 p-3">
+              <span
+                class="absolute top-2 right-2 z-10 bg-[#E67E22] text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
+                BÔNUS #5
+              </span>
+              <img src="./assets/bonus-05.webp" alt="Bônus 5: Checklist de Diagnóstico Antes da Troca de Componentes"
+                width="650" height="650" loading="lazy" decoding="async" class="w-full h-full object-contain"
+                onerror="showFallback(this)" />
+              <div
+                class="hidden w-full h-full border border-dashed border-slate-300 bg-[#F5EFE6]/60 flex-col items-center justify-center p-3 text-center">
+                <span class="text-[11px] font-mono text-[#081E38] break-all">./assets/bonus-05.webp</span>
+                <span class="text-[10px] text-slate-500 mt-1">1:1</span>
+              </div>
+            </div>
+            <div class="p-3">
+              <h3 class="font-display text-[14px] font-bold text-[#081E38] leading-snug">
+                Checklist de Diagnóstico Antes da Troca de Componentes
+              </h3>
+              <p class="text-[12px] text-slate-600 mt-1 leading-snug line-clamp-2">
+                Conferência rápida antes de condenar placa ou compressor.
+              </p>
+            </div>
+          </div>
+          <div class="bg-[#081E38] text-white text-[11px] font-bold px-3 py-2 text-center">
+            Valor: <del class="text-slate-400">R$ 37</del> <span class="text-[#18A957]">GRÁTIS</span>
+          </div>
+        </div>
+
+        <!-- Bônus 6 -->
+        <div
+          class="bg-[#FBF9F5] border border-stone-200 rounded-xl overflow-hidden flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="relative aspect-square bg-[#F5EFE6]/45 p-3">
+              <span
+                class="absolute top-2 right-2 z-10 bg-[#E67E22] text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
+                BÔNUS #6
+              </span>
+              <img src="./assets/bonus-06.webp"
+                alt="Bônus 6: Guia dos Erros de Diagnóstico Mais Comuns e Como Evitá-los" width="650" height="650"
+                loading="lazy" decoding="async" class="w-full h-full object-contain" onerror="showFallback(this)" />
+              <div
+                class="hidden w-full h-full border border-dashed border-slate-300 bg-[#F5EFE6]/60 flex-col items-center justify-center p-3 text-center">
+                <span class="text-[11px] font-mono text-[#081E38] break-all">./assets/bonus-06.webp</span>
+                <span class="text-[10px] text-slate-500 mt-1">1:1</span>
+              </div>
+            </div>
+            <div class="p-3">
+              <h3 class="font-display text-[14px] font-bold text-[#081E38] leading-snug">
+                Guia dos Erros de Diagnóstico Mais Comuns e Como Evitá-los
+              </h3>
+              <p class="text-[12px] text-slate-600 mt-1 leading-snug line-clamp-2">
+                Os enganos clássicos que fazem trocar peça boa nos atendimentos.
+              </p>
+            </div>
+          </div>
+          <div class="bg-[#081E38] text-white text-[11px] font-bold px-3 py-2 text-center">
+            Valor: <del class="text-slate-400">R$ 37</del> <span class="text-[#18A957]">GRÁTIS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         8. DOBRA 7 — PLANOS E PREÇOS (id="planos", FUNDO #FFFFFF)
+    ==================================================================== -->
+    <section id="planos" class="bg-white py-14 px-4">
+      <div class="text-center">
+        <span class="inline-block bg-[#E67E22] text-white text-[11px] font-bold px-3.5 py-1 rounded-full">
+          🔥 ÚLTIMA CHANCE — OFERTA TERMINA HOJE
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#081E38] mt-3">
+          ESCOLHA A MELHOR OPÇÃO PARA VOCÊ
+        </h2>
+      </div>
+
+      <!-- 2 Cards Lado a Lado -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-[740px] mx-auto mt-8 items-start">
+
+        <!-- Card 1: PLANO BÁSICO -->
+        <div class="bg-[#F5EFE6] rounded-2xl p-6 text-[#081E38]">
+          <h3 class="font-display text-xl font-extrabold text-center">PLANO BÁSICO</h3>
+
+          <div class="w-full max-w-[300px] mx-auto my-4">
+            <img src="./assets/plano-basico.webp"
+              alt="Plano Básico - +140 Diagnósticos Visuais para Ar-Condicionado Split e Inverter (PDF)" width="1000"
+              height="747" loading="lazy" decoding="async" class="w-full h-auto object-contain block mx-auto"
+              onerror="showFallback(this)" />
+            <div
+              class="hidden w-full aspect-[1000/747] rounded-lg border border-dashed border-slate-300 bg-white/60 flex-col items-center justify-center p-3 text-center">
+              <span class="text-[11px] font-mono font-semibold text-[#081E38]">./assets/plano-basico.webp</span>
+              <span class="text-[10px] text-slate-500 mt-1">1000×747</span>
+            </div>
+          </div>
+
+          <ul class="text-[13px] space-y-2 text-slate-700">
+            <li class="flex items-start gap-2">
+              <span class="text-[#18A957] font-bold shrink-0">✓</span>
+              <span>Mais de 140 Diagnósticos Visuais para Split (PDF)</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-[#18A957] font-bold shrink-0">✓</span>
+              <span>Sintoma, causas prováveis, verificações e próximo passo em cada diagnóstico</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-[#18A957] font-bold shrink-0">✓</span>
+              <span>Índice por sintoma e guia inicial de utilização</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-[#18A957] font-bold shrink-0">✓</span>
+              <span>Versão digital para celular e versão imprimível em A4</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-[#18A957] font-bold shrink-0">✓</span>
+              <span>Extra #1: Checklist Imprimível Antes da Troca de Peças</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-[#18A957] font-bold shrink-0">✓</span>
+              <span>Extra #2: Tabela Rápida de Pressões e Gases (PDF)</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-[#18A957] font-bold shrink-0">✓</span>
+              <span>Acesso imediato, vitalício e garantia de 30 dias</span>
+            </li>
+          </ul>
+
+          <div class="text-center mt-6 pt-5 border-t border-stone-300/70">
+            <p class="text-[12px] text-slate-600">de <del>R$ 47,90</del> por:</p>
+            <p class="font-display text-[38px] font-extrabold text-[#081E38] leading-tight mt-0.5">
+              R$ 17,90
+            </p>
+            <p class="text-[11px] text-slate-600 font-medium mb-5">
+              pagamento único • Você economiza R$ 30,00
+            </p>
+
+            <button id="btn-plano-basico" type="button"
+              class="w-full bg-[#18A957] hover:bg-[#148F49] text-white font-bold text-sm rounded-full py-3.5 shadow-md transition cursor-pointer">
+              QUERO O PLANO BÁSICO
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 2: PLANO COMPLETO -->
+        <div class="bg-[#081E38] text-white rounded-2xl p-6 relative shadow-xl">
+          <!-- Selos no Topo -->
+          <div class="flex flex-wrap items-center justify-center gap-1.5 mb-3">
+            <span class="bg-[#18A957] text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full">
+              ⚡ MAIS VENDIDO
+            </span>
+            <span class="bg-[#E67E22] text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full">
+              ÚLTIMA CHANCE — OFERTA TERMINA HOJE
+            </span>
+          </div>
+
+          <h3 class="font-display text-xl font-extrabold text-center">PLANO COMPLETO</h3>
+
+          <div class="w-full max-w-[280px] mx-auto my-4 aspect-[1200/896]">
+            <img src="./assets/hero.webp"
+              alt="Plano Completo: App de Busca Rápida +140 Diagnósticos Split &amp; Inverter, PDF A4 e 6 Bônus Exclusivos"
+              width="1200" height="896" loading="lazy" decoding="async" class="w-full h-full object-contain rounded-lg"
+              onerror="showFallback(this)" />
+            <div
+              class="hidden w-full h-full rounded-lg border border-dashed border-white/30 bg-white/5 flex-col items-center justify-center p-3 text-center">
+              <span class="text-[11px] font-mono font-semibold text-slate-200">./assets/hero.webp</span>
+              <span class="text-[10px] text-slate-400 mt-1">1200×896</span>
+            </div>
+          </div>
+
+          <div class="text-center mb-4">
+            <span
+              class="inline-block bg-white/10 border border-white/20 text-amber-300 text-[11px] font-bold px-3 py-1 rounded-full">
+              ⚡ App com Busca + 140 Diagnósticos + 6 Bônus
+            </span>
+          </div>
+
+          <ul class="text-[13px] space-y-2 text-slate-100">
+            <li class="flex items-start gap-2">
+              <span class="text-[#18A957] font-bold shrink-0">✓</span>
+              <span>App de Busca e Filtros no Celular (pesquise o sintoma e abra o diagnóstico na hora)</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-[#18A957] font-bold shrink-0">✓</span>
+              <span>Mais de 140 Diagnósticos Visuais para Ar-Condicionado Split e Inverter</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-[#18A957] font-bold shrink-0">✓</span>
+              <span>Sintoma, causas prováveis, verificações e próximo passo em cada diagnóstico</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-[#18A957] font-bold shrink-0">✓</span>
+              <span>Versão no App + PDF imprimível em A4 incluso</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-[#18A957] font-bold shrink-0">✓</span>
+              <span>🎁 Bônus #1: +40 Diagnósticos Extras de Defeitos Menos Frequentes</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-[#18A957] font-bold shrink-0">✓</span>
+              <span>🎁 Bônus #2: +30 Diagnósticos de Erros de Instalação</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-[#18A957] font-bold shrink-0">✓</span>
+              <span>🎁 Bônus #3: Guia Rápido de Ferramentas para Diagnóstico</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-[#18A957] font-bold shrink-0">✓</span>
+              <span>🎁 Bônus #4: Tabela de Pressões e Gases Refrigerantes</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-[#18A957] font-bold shrink-0">✓</span>
+              <span>🎁 Bônus #5: Checklist de Diagnóstico Antes da Troca de Componentes</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-[#18A957] font-bold shrink-0">✓</span>
+              <span>🎁 Bônus #6: Guia dos Erros de Diagnóstico Mais Comuns</span>
+            </li>
+            <li class="flex items-start gap-2.5 rounded-xl border border-[#18A957]/40 bg-[#18A957]/15 px-3 py-2.5">
+              <span
+                class="mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#18A957] text-white"
+                aria-hidden="true">
+                <svg class="h-2.5 w-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                  <path d="M3 3v5h5" />
+                  <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+                  <path d="M16 16h5v5" />
+                </svg>
+              </span>
+              <span class="min-w-0 flex-1">
+                <span class="flex flex-wrap items-center gap-1.5 leading-snug">
+                  <strong class="font-bold text-white">Atualização semanal no App</strong>
+                  <span
+                    class="inline-flex items-center rounded-full border border-amber-300/40 bg-amber-300/15 px-1.5 py-0.5 text-[9.5px] font-extrabold uppercase tracking-wide text-amber-300 leading-none">SEMANAL</span>
+                </span>
+                <span class="mt-1 block text-[12px] leading-snug text-slate-200">
+                  Novas fichas, códigos de erro e melhorias toda semana, sem pagar nada a mais.
+                </span>
+              </span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-[#18A957] font-bold shrink-0">✓</span>
+              <span>Acesso vitalício a todo o material (sem mensalidade)</span>
+            </li>
+          </ul>
+
+          <div class="text-center mt-6 pt-5 border-t border-white/15">
+            <p class="text-[12px] text-slate-300">de <del>R$ 147,90</del> por:</p>
+            <p class="font-display text-[42px] font-extrabold text-[#18A957] leading-tight mt-0.5">
+              R$ 27,90
+            </p>
+            <p class="text-[11px] text-slate-300 font-medium mb-5">
+              ou 6x de R$ 5,22 • Você economiza R$ 120,00
+            </p>
+
+            <a href="#" data-checkout="completo"
+              class="block w-full bg-[#18A957] hover:bg-[#148F49] text-white font-bold text-sm rounded-full py-3.5 text-center shadow-lg transition">
+              QUERO O PLANO COMPLETO
+            </a>
+
+            <p class="text-[11px] text-slate-300 mt-3">
+              Pix • Cartão • Compra 100% Segura
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Caixa de Ancoragem Abaixo dos Planos -->
+      <div
+        class="max-w-[580px] mx-auto mt-6 border border-emerald-200 bg-white rounded-xl p-4 flex items-center gap-3 text-[13px] text-slate-700">
+        <span
+          class="w-6 h-6 rounded-full bg-[#18A957] text-white font-bold flex items-center justify-center shrink-0 text-xs">
+          ✓
+        </span>
+        <p class="leading-snug">
+          <strong class="text-[#081E38]">UMA ÚNICA PEÇA TROCADA SEM NECESSIDADE CUSTA MAIS QUE O PLANO
+            COMPLETO.</strong> Os diagnósticos e o App ficam com você para todos os atendimentos que vierem.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         9. DOBRA 8 — GARANTIA DE 30 DIAS + COMO É O ACESSO + RODAPÉ
+    ==================================================================== -->
+    <section class="bg-white pb-12 px-4">
+      <!-- Garantia de 30 Dias -->
+      <div class="max-w-[620px] mx-auto py-10 flex flex-col sm:flex-row items-center gap-6">
+        <div class="w-40 sm:w-44 aspect-square shrink-0 mx-auto sm:mx-0">
+          <img src="./assets/garantia.webp" alt="Selo de Garantia Incondicional de 30 Dias" width="500" height="500"
+            loading="lazy" decoding="async" class="w-full h-full object-contain" />
+        </div>
+
+        <div class="text-center sm:text-left">
+          <h2 class="font-display text-xl sm:text-2xl font-extrabold text-[#081E38] leading-tight mb-2.5">
+            GARANTIA DE 30 DIAS — ZERO RISCO PRA VOCÊ
+          </h2>
+          <p class="text-[13px] text-slate-600 leading-relaxed mb-3">
+            Use o App e os diagnósticos nos seus atendimentos sem risco. Você tem 30 dias completos para pedir reembolso
+            se:
+          </p>
+          <ul class="text-[13px] text-slate-700 space-y-1.5 text-left">
+            <li class="flex items-start gap-2">
+              <span class="text-[#18A957] font-bold shrink-0">✓</span>
+              <span>Os diagnósticos não forem o que você esperava;</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-[#18A957] font-bold shrink-0">✓</span>
+              <span>Não se aplicarem aos aparelhos que você atende no dia a dia;</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-[#18A957] font-bold shrink-0">✓</span>
+              <span>Ou simplesmente não quiser continuar — devolvemos 100% sem burocracia.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Como É o Acesso -->
+      <div class="max-w-[740px] mx-auto pt-8 border-t border-slate-100 text-center">
+        <h2 class="font-display text-xl sm:text-2xl font-extrabold text-[#081E38]">
+          COMO É O ACESSO
+        </h2>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6 text-left text-[12px]">
+          <div class="bg-[#F5EFE6]/70 rounded-xl p-3.5">
+            <span class="inline-block font-extrabold text-[#081E38] mb-1">1. Conclua sua compra:</span>
+            <p class="text-slate-600 leading-snug">aprovação na hora no Pix ou cartão.</p>
+          </div>
+
+          <div class="bg-[#F5EFE6]/70 rounded-xl p-3.5">
+            <span class="inline-block font-extrabold text-[#081E38] mb-1">2. Receba o acesso:</span>
+            <p class="text-slate-600 leading-snug">link do App + PDFs enviados no WhatsApp e e-mail.</p>
+          </div>
+
+          <div class="bg-[#F5EFE6]/70 rounded-xl p-3.5">
+            <span class="inline-block font-extrabold text-[#081E38] mb-1">3. Abra no celular ou imprima:</span>
+            <p class="text-slate-600 leading-snug">salve o App na tela inicial ou imprima em A4.</p>
+          </div>
+
+          <div class="bg-[#F5EFE6]/70 rounded-xl p-3.5">
+            <span class="inline-block font-extrabold text-[#081E38] mb-1">4. Use no atendimento:</span>
+            <p class="text-slate-600 leading-snug">pesquise o sintoma e abra o diagnóstico na frente do aparelho.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé Minimalista -->
+  <footer class="bg-[#081E38] text-slate-400 py-8 px-4 text-center text-[11px]">
+    <div class="max-w-[620px] mx-auto space-y-2.5">
+      <p class="text-slate-300 font-medium">
+        Copyright 2026 • Todos os direitos reservados
+      </p>
+      <div class="flex items-center justify-center gap-4">
+        <button type="button" data-legal="termos"
+          class="hover:text-white underline underline-offset-2 cursor-pointer">Termos</button>
+        <span>•</span>
+        <button type="button" data-legal="privacidade"
+          class="hover:text-white underline underline-offset-2 cursor-pointer">Privacidade</button>
+      </div>
+      <p class="text-[10.5px] text-slate-500 leading-relaxed pt-1">
+        Este site não faz parte do Facebook ou da Meta Platforms, Inc. Além disso, este site não é endossado pelo
+        Facebook de nenhuma maneira. FACEBOOK é uma marca comercial da Meta Platforms, Inc.
+      </p>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       POP-UP MODAL DE UPGRADE (DISPARADO AO CLICAR NO PLANO BÁSICO)
+  ====================================================================== -->
+  <div id="upgrade-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog"
+    aria-modal="true" aria-labelledby="upgrade-title">
+    <div id="upgrade-backdrop" class="absolute inset-0 bg-[#081E38]/80 backdrop-blur-sm"></div>
+
+    <div
+      class="relative z-10 w-full max-w-[420px] bg-white rounded-2xl p-6 text-center shadow-2xl border-2 border-[#E67E22]">
+      <button id="upgrade-close" type="button" aria-label="Fechar"
+        class="absolute top-3 right-3 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 text-sm font-bold flex items-center justify-center cursor-pointer">
+        ✕
+      </button>
+
+      <h3 id="upgrade-title" class="font-display text-lg font-extrabold text-[#081E38] leading-snug pr-6">
+        ⚡ ESPERA! LEVE O APP COM BUSCA + TODOS OS 6 BÔNUS POR APENAS +R$ 21,90
+      </h3>
+
+      <p class="text-[13px] text-slate-600 mt-3">
+        De <del>R$ 27,90</del> por <strong class="text-[#18A957] text-lg font-extrabold">R$ 21,90</strong> (pagamento
+        único)
+      </p>
+
+      <a href="#" data-checkout="upgrade"
+        class="mt-5 block w-full bg-[#18A957] hover:bg-[#148F49] text-white font-bold text-[13px] sm:text-sm rounded-full py-3.5 px-4 shadow-lg transition">
+        SIM! QUERO O PLANO COMPLETO POR R$ 21,90
+      </a>
+
+      <a href="#" data-checkout="basico"
+        class="inline-block mt-3 text-[11px] text-slate-500 hover:text-slate-700 underline underline-offset-2">
+        Não obrigado, quero continuar apenas com o Plano Básico por R$ 17,90
+      </a>
+    </div>
+  </div>
+
+  <!-- Modal Zoom Lightbox (Tela Cheia para Diagnósticos) -->
+  <div id="zoom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#040D1A]/95 p-3 sm:p-6"
+    role="dialog" aria-modal="true" aria-labelledby="zoom-caption">
+    <div class="w-full max-w-4xl flex items-center justify-between gap-3 mb-3">
+      <p id="zoom-caption" class="text-[13px] sm:text-sm font-bold text-slate-100 truncate"></p>
+      <button id="zoom-close" type="button" aria-label="Fechar imagem ampliada"
+        class="px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-bold shrink-0 cursor-pointer transition">
+        ✕ Fechar
+      </button>
+    </div>
+
+    <div id="zoom-stage" class="relative w-full max-w-4xl flex items-center justify-center min-h-0">
+      <button id="zoom-prev" type="button" aria-label="Diagnóstico anterior"
+        class="flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/90 hover:bg-white text-[#081E38] shadow-xl absolute left-1 sm:left-3 top-1/2 -translate-y-1/2 z-10 cursor-pointer transition">
+        <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+
+      <img id="zoom-img" alt=""
+        class="max-w-full max-h-[84vh] w-auto h-auto object-contain rounded-xl shadow-2xl bg-white select-none" />
+
+      <button id="zoom-next" type="button" aria-label="Próximo diagnóstico"
+        class="flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/90 hover:bg-white text-[#081E38] shadow-xl absolute right-1 sm:right-3 top-1/2 -translate-y-1/2 z-10 cursor-pointer transition">
+        <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+    </div>
+
+    <p class="text-[11px] text-slate-400 mt-3 text-center">
+      Use as setas ou deslize para navegar entre os diagnósticos
+    </p>
+  </div>
+
+  <!-- Modal Leve para Termos / Privacidade -->
+  <div id="legal-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog"
+    aria-modal="true" aria-labelledby="legal-title">
+    <div id="legal-backdrop" class="absolute inset-0 bg-[#081E38]/80 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-full max-w-[460px] bg-white rounded-2xl p-5 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-2.5 mb-3">
+        <h3 id="legal-title" class="font-display text-base font-extrabold text-[#081E38]">Informações</h3>
+        <button id="legal-close" type="button" aria-label="Fechar"
+          class="w-7 h-7 rounded-full bg-slate-100 text-slate-600 text-xs font-bold flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+      <div id="legal-body" class="text-[12.5px] text-slate-600 leading-relaxed space-y-2"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT PURO: CONFIGURAÇÃO, DATA, UTMs, META PIXEL & INTERAÇÕES
+  ====================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. VARIÁVEIS DE CONFIGURAÇÃO (EDITE AQUI)
+    // =========================================================================
+    const CHECKOUT_BASICO_URL = "https://syncpaycheckout.com/checkout/a36a751a-835b-4d3c-a3c9-90c29eab548d+a368a2cf-f83a-4ac2-ba1e-477f3283ac6c";   // R$ 17,90
+    const CHECKOUT_COMPLETO_URL = "https://syncpaycheckout.com/checkout/a368a116-6a23-4f40-85f3-fd7891df2ecb+a368a2cf-f83a-4ac2-ba1e-477f3283ac6c"; // R$ 27,90
+    const CHECKOUT_UPGRADE_URL = "https://syncpaycheckout.com/checkout/a36a73fe-ba58-4c8c-93dc-f0512674f58a+a368a2cf-f83a-4ac2-ba1e-477f3283ac6c";  // R$ 21,90 (pop-up de upgrade)
+    const META_PIXEL_ID = ""; // Se preenchido, dispara PageView no load e InitiateCheckout apenas no clique final de checkout
+
+    // =========================================================================
+    // 2. VERIFICAÇÃO DE IMAGENS FALLBACK
+    // =========================================================================
+    function verifyLoadedImages() {
+      document.querySelectorAll("img").forEach((img) => {
+        if (!img.getAttribute("src")) return;
+        if (img.complete && img.naturalWidth === 0) {
+          showFallback(img);
+        }
+      });
+    }
+
+    // =========================================================================
+    // 3. DATA DINÂMICA PT-BR NA FAIXA DE TOPO (DD/MM/AAAA)
+    // =========================================================================
+    function renderDynamicDate() {
+      const el = document.getElementById("dynamic-date");
+      if (!el) return;
+      const now = new Date();
+      const dd = String(now.getDate()).padStart(2, "0");
+      const mm = String(now.getMonth() + 1).padStart(2, "0");
+      const yyyy = now.getFullYear();
+      el.textContent = `${dd}/${mm}/${yyyy}`;
+    }
+
+    // =========================================================================
+    // 4. META PIXEL (PageView no load + InitiateCheckout SOMENTE no clique final)
+    // =========================================================================
+    let pixelBooted = false;
+    let checkoutClickLock = false;
+
+    function initMetaPixel() {
+      const cleanId = (META_PIXEL_ID || "").trim();
+      if (!cleanId || pixelBooted) return;
+      pixelBooted = true;
+
+      !(function (f, b, e, v, n, t, s) {
+        if (f.fbq) return;
+        n = f.fbq = function () {
+          n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+        };
+        if (!f._fbq) f._fbq = n;
+        n.push = n;
+        n.loaded = !0;
+        n.version = "2.0";
+        n.queue = [];
+        t = b.createElement(e);
+        t.async = !0;
+        t.src = v;
+        s = b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t, s);
+      })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+
+      window.fbq("init", cleanId);
+      window.fbq("track", "PageView");
+    }
+
+    function trackInitiateCheckoutOnce(planKey) {
+      const cleanId = (META_PIXEL_ID || "").trim();
+      if (!cleanId || typeof window.fbq !== "function") return;
+
+      const meta = {
+        completo: { value: 27.90, content_name: "+140 Diagnósticos Split - Plano Completo" },
+        upgrade: { value: 21.90, content_name: "+140 Diagnósticos Split - Upgrade Plano Completo" },
+        basico: { value: 17.90, content_name: "+140 Diagnósticos Split - Plano Básico PDF" }
+      }[planKey] || { value: 27.90, content_name: "+140 Diagnósticos Split" };
+
+      window.fbq("track", "InitiateCheckout", {
+        currency: "BRL",
+        value: meta.value,
+        content_name: meta.content_name
+      });
+    }
+
+    // =========================================================================
+    // 5. CAPTURA E REPASSE DE UTMs (utm_*, src, sck) NOS CHECKOUTS
+    // =========================================================================
+    const TRACKED_PARAMS = [
+      "utm_source",
+      "utm_medium",
+      "utm_campaign",
+      "utm_content",
+      "utm_term",
+      "src",
+      "sck"
+    ];
+
+    function getCapturedUtms() {
+      const params = new URLSearchParams(window.location.search);
+      const captured = {};
+      TRACKED_PARAMS.forEach((key) => {
+        const value = params.get(key);
+        if (value !== null && value !== "") {
+          captured[key] = value;
+        }
+      });
+      return captured;
+    }
+
+    function appendUtmsToUrl(baseUrl, captured) {
+      const query = new URLSearchParams(captured).toString();
+      if (!query) return baseUrl;
+      try {
+        const url = new URL(baseUrl, window.location.href);
+        Object.keys(captured).forEach((key) => {
+          url.searchParams.set(key, captured[key]);
+        });
+        return url.toString();
+      } catch (e) {
+        return baseUrl + (baseUrl.includes("?") ? "&" : "?") + query;
+      }
+    }
+
+    function setupCheckoutLinks() {
+      const urlMap = {
+        basico: CHECKOUT_BASICO_URL,
+        completo: CHECKOUT_COMPLETO_URL,
+        upgrade: CHECKOUT_UPGRADE_URL
+      };
+      const captured = getCapturedUtms();
+
+      document.querySelectorAll("a[data-checkout]").forEach((anchor) => {
+        const planKey = anchor.getAttribute("data-checkout");
+        const baseUrl = urlMap[planKey];
+        if (!baseUrl) return;
+
+        const finalUrl = appendUtmsToUrl(baseUrl, captured);
+        anchor.setAttribute("href", finalUrl);
+
+        // Sem delay artificial no redirecionamento: dispara InitiateCheckout e navega imediatamente
+        anchor.addEventListener("click", (event) => {
+          if (checkoutClickLock) {
+            event.preventDefault();
+            return;
+          }
+          checkoutClickLock = true;
+          setTimeout(() => { checkoutClickLock = false; }, 1500);
+
+          trackInitiateCheckoutOnce(planKey);
+        });
+      });
+    }
+
+    // =========================================================================
+    // 6. DOIS CARROSSÉIS EM ESTEIRA CONTÍNUA (MARQUEE INFINITO) + LIGHTBOX ZOOM
+    // =========================================================================
+    function setupCarousels() {
+      const zoomModal = document.getElementById("zoom-modal");
+      const zoomStage = document.getElementById("zoom-stage");
+      const zoomImg = document.getElementById("zoom-img");
+      const zoomCaption = document.getElementById("zoom-caption");
+      const zoomClose = document.getElementById("zoom-close");
+      const zoomPrev = document.getElementById("zoom-prev");
+      const zoomNext = document.getElementById("zoom-next");
+
+      // Cataloga os 10 diagnósticos originais antes da duplicação dos conjuntos do marquee
+      const slideMap = new Map();
+      document.querySelectorAll("[data-zoom-index]").forEach((btn) => {
+        const idx = Number(btn.getAttribute("data-zoom-index"));
+        if (!slideMap.has(idx)) {
+          const img = btn.querySelector("img");
+          slideMap.set(idx, {
+            src: img ? img.getAttribute("src") : "",
+            alt: img ? img.getAttribute("alt") : ""
+          });
+        }
+      });
+
+      const slideData = Array.from(slideMap.entries())
+        .sort((a, b) => a[0] - b[0])
+        .map(([, item]) => item);
+
+      const totalZoomItems = slideData.length;
+      let isLightboxOpen = false;
+      const marqueeControllers = [];
+
+      /**
+       * Inicializa uma esteira deslizante contínua infinita via translate3d com loop invisível,
+       * desaceleração suave no hover, suporte a drag/swipe manual e clique para zoom.
+       */
+      function initMarquee({ wrapperId, trackId, direction = -1, cycleDurationSec = 32 }) {
+        const wrapper = document.getElementById(wrapperId);
+        const track = document.getElementById(trackId);
+        if (!wrapper || !track) return null;
+
+        const primaryGroup = track.querySelector(".marquee-group");
+        if (!primaryGroup) return null;
+
+        // Duplica o conjunto para garantir preenchimento contínuo e loop invisível em qualquer largura de tela
+        for (let copy = 0; copy < 2; copy++) {
+          const clone = primaryGroup.cloneNode(true);
+          clone.setAttribute("aria-hidden", "true");
+          clone.querySelectorAll("button").forEach((b) => b.setAttribute("tabindex", "-1"));
+          track.appendChild(clone);
+        }
+
+        let groupWidth = 0;
+        let offset = 0;
+        let speedMul = 1;
+        let isHovering = false;
+        let isTouching = false;
+        let isDragging = false;
+        let holdUntil = 0;
+        let suppressClickUntil = 0;
+        let lastFrameTime = performance.now();
+
+        function measureWidth() {
+          const w = primaryGroup.getBoundingClientRect().width;
+          if (w > 0) groupWidth = w;
+        }
+
+        function normalizeOffset() {
+          if (groupWidth <= 0) return;
+          while (offset <= -groupWidth) offset += groupWidth;
+          while (offset > 0) offset -= groupWidth;
+        }
+
+        function applyTransform(snapToPixel = false) {
+          if (snapToPixel) {
+            const dpr = window.devicePixelRatio || 1;
+            const snapped = Math.round(offset * dpr) / dpr;
+            track.style.transform = `translate3d(${snapped}px, 0, 0)`;
+          } else {
+            track.style.transform = `translate3d(${offset.toFixed(2)}px, 0, 0)`;
+          }
+        }
+
+        measureWidth();
+        if (direction > 0 && groupWidth > 0) {
+          offset = -(groupWidth * 0.5);
+        }
+        applyTransform(true);
+
+        if ("ResizeObserver" in window) {
+          const ro = new ResizeObserver(() => {
+            measureWidth();
+            normalizeOffset();
+            applyTransform(speedMul === 0);
+          });
+          ro.observe(primaryGroup);
+        } else {
+          window.addEventListener("resize", () => {
+            measureWidth();
+            normalizeOffset();
+            applyTransform(true);
+          });
+        }
+
+        // Loop contínuo em GPU (translate3d)
+        function tick(now) {
+          const rawDt = (now - lastFrameTime) / 1000;
+          lastFrameTime = now;
+          const dt = Math.min(Math.max(rawDt, 0), 0.05);
+
+          if (!groupWidth) measureWidth();
+
+          const manualActive = isHovering || isTouching || isDragging || isLightboxOpen || document.hidden || Date.now() < holdUntil;
+          const targetMul = manualActive ? 0 : 1;
+
+          if (isDragging || isTouching) {
+            speedMul = 0;
+          } else {
+            const ease = 1 - Math.exp(-dt * 9);
+            speedMul += (targetMul - speedMul) * ease;
+            if (targetMul === 0 && speedMul < 0.002) speedMul = 0;
+          }
+
+          if (speedMul > 0 && groupWidth > 0 && dt > 0) {
+            const pxPerSec = (groupWidth / cycleDurationSec) * speedMul;
+            offset += direction * pxPerSec * dt;
+            normalizeOffset();
+            applyTransform(false);
+          } else if (speedMul === 0) {
+            applyTransform(true);
+          }
+
+          requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+
+        // Pausa suave ao passar o mouse (hover) apenas nesta faixa
+        wrapper.addEventListener("mouseenter", () => {
+          isHovering = true;
+        });
+        wrapper.addEventListener("mouseleave", () => {
+          isHovering = false;
+        });
+
+        // Arraste manual no desktop
+        let dragStartX = 0;
+        let dragLastX = 0;
+        let maxDragDelta = 0;
+
+        wrapper.addEventListener("mousedown", (e) => {
+          if (e.button !== 0) return;
+          isDragging = true;
+          dragStartX = e.clientX;
+          dragLastX = e.clientX;
+          maxDragDelta = 0;
+        });
+
+        window.addEventListener("mousemove", (e) => {
+          if (!isDragging) return;
+          const dx = e.clientX - dragLastX;
+          dragLastX = e.clientX;
+          maxDragDelta = Math.max(maxDragDelta, Math.abs(e.clientX - dragStartX));
+          offset += dx;
+          normalizeOffset();
+          applyTransform(true);
+        });
+
+        function finishMouseDrag() {
+          if (!isDragging) return;
+          isDragging = false;
+          if (maxDragDelta > 8) {
+            suppressClickUntil = Date.now() + 260;
+            holdUntil = Date.now() + 1200;
+          }
+        }
+
+        window.addEventListener("mouseup", finishMouseDrag);
+        wrapper.addEventListener("mouseleave", finishMouseDrag);
+
+        // Swipe horizontal no mobile sem bloquear rolagem vertical da página
+        let touchStartX = 0;
+        let touchStartY = 0;
+        let touchLastX = 0;
+        let touchAxis = null;
+        let maxTouchDelta = 0;
+
+        wrapper.addEventListener("touchstart", (e) => {
+          if (e.touches.length !== 1) return;
+          isTouching = true;
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+          touchLastX = touchStartX;
+          touchAxis = null;
+          maxTouchDelta = 0;
+        }, { passive: true });
+
+        wrapper.addEventListener("touchmove", (e) => {
+          if (!isTouching || e.touches.length !== 1) return;
+          const cx = e.touches[0].clientX;
+          const cy = e.touches[0].clientY;
+          const totalDx = cx - touchStartX;
+          const totalDy = cy - touchStartY;
+
+          if (!touchAxis && (Math.abs(totalDx) > 6 || Math.abs(totalDy) > 6)) {
+            touchAxis = Math.abs(totalDx) >= Math.abs(totalDy) ? "x" : "y";
+          }
+
+          if (touchAxis === "x") {
+            e.preventDefault();
+            const dx = cx - touchLastX;
+            touchLastX = cx;
+            maxTouchDelta = Math.max(maxTouchDelta, Math.abs(totalDx));
+            offset += dx;
+            normalizeOffset();
+            applyTransform(false);
+          }
+        }, { passive: false });
+
+        function finishTouchDrag() {
+          if (!isTouching) return;
+          isTouching = false;
+          if (maxTouchDelta > 8) {
+            suppressClickUntil = Date.now() + 260;
+            holdUntil = Date.now() + 1500;
+          }
+        }
+
+        wrapper.addEventListener("touchend", finishTouchDrag, { passive: true });
+        wrapper.addEventListener("touchcancel", finishTouchDrag, { passive: true });
+
+        // Garante carregamento antecipado de todos os diagnósticos originais e duplicados
+        if ("IntersectionObserver" in window) {
+          const io = new IntersectionObserver((entries) => {
+            if (entries.some((e) => e.isIntersecting)) {
+              wrapper.querySelectorAll("img[loading='lazy']").forEach((img) => {
+                img.setAttribute("loading", "eager");
+              });
+              io.disconnect();
+            }
+          }, { rootMargin: "650px 0px" });
+          io.observe(wrapper);
+        }
+
+        return {
+          wrapper,
+          getOffset: () => offset,
+          getGroupWidth: () => groupWidth,
+          getSuppressClickUntil: () => suppressClickUntil,
+          getIsPaused: () => speedMul === 0
+        };
+      }
+
+      const m1 = initMarquee({
+        wrapperId: "carousel-1-wrapper",
+        trackId: "carousel-1",
+        direction: -1,
+        cycleDurationSec: 32
+      });
+      if (m1) marqueeControllers.push(m1);
+
+      const m2 = initMarquee({
+        wrapperId: "carousel-2-wrapper",
+        trackId: "carousel-2",
+        direction: 1,
+        cycleDurationSec: 32
+      });
+      if (m2) marqueeControllers.push(m2);
+
+      // Lightbox / Modal de Zoom compartilhado (abre ao clicar em qualquer ficha ou clone)
+      let zoomIndex = 0;
+
+      function renderZoom(index) {
+        if (totalZoomItems === 0) return;
+        zoomIndex = ((index % totalZoomItems) + totalZoomItems) % totalZoomItems;
+        const item = slideData[zoomIndex];
+        if (!item || !zoomImg || !zoomCaption) return;
+        zoomImg.classList.remove("hidden");
+        zoomImg.src = item.src;
+        zoomImg.alt = item.alt;
+        zoomCaption.textContent = `${zoomIndex + 1} / ${totalZoomItems} — ${item.alt}`;
+
+        [zoomIndex - 1, zoomIndex + 1].forEach((n) => {
+          const adj = slideData[((n % totalZoomItems) + totalZoomItems) % totalZoomItems];
+          if (adj && adj.src && typeof Image === "function") {
+            const pre = new Image();
+            pre.src = adj.src;
+          }
+        });
+      }
+
+      function openZoom(index) {
+        if (!zoomModal) return;
+        isLightboxOpen = true;
+        renderZoom(index);
+        zoomModal.classList.remove("hidden");
+        zoomModal.classList.add("flex", "flex-col");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeZoom() {
+        if (!zoomModal || zoomModal.classList.contains("hidden")) return;
+        isLightboxOpen = false;
+        zoomModal.classList.add("hidden");
+        zoomModal.classList.remove("flex", "flex-col");
+        document.body.style.overflow = "";
+      }
+
+      document.querySelectorAll("[data-zoom-index]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const parentCtrl = marqueeControllers.find((ctrl) => ctrl.wrapper.contains(btn));
+          if (parentCtrl && Date.now() < parentCtrl.getSuppressClickUntil()) return;
+          openZoom(Number(btn.getAttribute("data-zoom-index")));
+        });
+      });
+
+      if (zoomClose) zoomClose.addEventListener("click", closeZoom);
+      if (zoomPrev) zoomPrev.addEventListener("click", () => renderZoom(zoomIndex - 1));
+      if (zoomNext) zoomNext.addEventListener("click", () => renderZoom(zoomIndex + 1));
+
+      if (zoomModal) {
+        zoomModal.addEventListener("click", (e) => {
+          if (e.target === zoomModal || e.target === zoomStage) {
+            closeZoom();
+          }
+        });
+
+        let zoomTouchStartX = 0;
+        zoomModal.addEventListener("touchstart", (e) => {
+          if (e.touches.length === 1) zoomTouchStartX = e.touches[0].clientX;
+        }, { passive: true });
+        zoomModal.addEventListener("touchend", (e) => {
+          if (e.changedTouches.length !== 1) return;
+          const dx = e.changedTouches[0].clientX - zoomTouchStartX;
+          if (Math.abs(dx) > 45) {
+            renderZoom(dx < 0 ? zoomIndex + 1 : zoomIndex - 1);
+          }
+        }, { passive: true });
+      }
+
+      document.addEventListener("keydown", (e) => {
+        if (!isLightboxOpen) return;
+        if (e.key === "Escape") closeZoom();
+        if (e.key === "ArrowLeft") renderZoom(zoomIndex - 1);
+        if (e.key === "ArrowRight") renderZoom(zoomIndex + 1);
+      });
+    }
+
+    // =========================================================================
+    // 7. POP-UP MODAL DE UPGRADE & MODAL LEGAL
+    // =========================================================================
+    function setupModals() {
+      const openBtn = document.getElementById("btn-plano-basico");
+      const modal = document.getElementById("upgrade-modal");
+      const backdrop = document.getElementById("upgrade-backdrop");
+      const closeBtn = document.getElementById("upgrade-close");
+
+      function closeUpgrade() {
+        if (!modal) return;
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+        document.body.style.overflow = "";
+      }
+
+      if (openBtn && modal) {
+        openBtn.addEventListener("click", () => {
+          modal.classList.remove("hidden");
+          modal.classList.add("flex");
+          document.body.style.overflow = "hidden";
+        });
+      }
+      if (closeBtn) closeBtn.addEventListener("click", closeUpgrade);
+      if (backdrop) backdrop.addEventListener("click", closeUpgrade);
+
+      const legalModal = document.getElementById("legal-modal");
+      const legalBackdrop = document.getElementById("legal-backdrop");
+      const legalClose = document.getElementById("legal-close");
+      const legalTitle = document.getElementById("legal-title");
+      const legalBody = document.getElementById("legal-body");
+
+      const legalTexts = {
+        termos: {
+          title: "Termos de Uso",
+          html: "<p>Material técnico digital (+140 Diagnósticos Visuais e App de Consulta) para uso individual de profissionais e instaladores de refrigeração, com garantia incondicional de 30 dias.</p>"
+        },
+        privacidade: {
+          title: "Política de Privacidade",
+          html: "<p>Os dados informados no checkout são usados apenas para entrega do acesso via WhatsApp e e-mail e suporte ao cliente, sem compartilhamento com terceiros.</p>"
+        }
+      };
+
+      function closeLegal() {
+        if (!legalModal) return;
+        legalModal.classList.add("hidden");
+        legalModal.classList.remove("flex");
+      }
+
+      document.querySelectorAll("[data-legal]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = legalTexts[btn.getAttribute("data-legal")];
+          if (!item || !legalModal) return;
+          legalTitle.textContent = item.title;
+          legalBody.innerHTML = item.html;
+          legalModal.classList.remove("hidden");
+          legalModal.classList.add("flex");
+        });
+      });
+
+      if (legalClose) legalClose.addEventListener("click", closeLegal);
+      if (legalBackdrop) legalBackdrop.addEventListener("click", closeLegal);
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeUpgrade();
+          closeLegal();
+        }
+      });
+    }
+
+    // =========================================================================
+    // BOOTSTRAP
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      renderDynamicDate();
+      verifyLoadedImages();
+      initMetaPixel();
+      setupCheckoutLinks();
+      setupCarousels();
+      setupModals();
+    });
+  </script>
+</body>
+
+</html>
