@@ -95,7 +95,7 @@
   <!-- Utmizey Script de UTMs -->
   <script src="https://cdn.mizey.com.br/v3/utmizey.js" data-utmizey-id="2602fc0d-7a48-4657-bc74-94fd23eb893d" defer></script>
 
-  <!-- Meta Pixel (direto na página): 1 PageView por visita. InitiateCheckout sai nos botões de checkout. -->
+  <!-- Meta Pixel (direto na página): 1 PageView por visita. InitiateCheckout sai no próprio checkout (Zyro). -->
   <script>
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
     n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
@@ -1249,7 +1249,7 @@
               ou 6x de R$ 5,22 • Você economiza R$ 120,00
             </p>
 
-            <a href="https://pay.cakto.com.br/bwfw5vj_1462295" data-checkout="completo"
+            <a href="https://zyrocheckout.com/checkout/manual-inverter" data-checkout="completo"
               class="block w-full bg-[#18A957] hover:bg-[#148F49] text-white font-bold text-sm rounded-full py-3.5 text-center shadow-lg transition">
               QUERO O PLANO COMPLETO
             </a>
@@ -1401,12 +1401,12 @@
         único)
       </p>
 
-      <a href="https://pay.cakto.com.br/kcnqv48" data-checkout="upgrade"
+      <a href="https://zyrocheckout.com/checkout/paymanualinverter" data-checkout="upgrade"
         class="mt-5 block w-full bg-[#18A957] hover:bg-[#148F49] text-white font-bold text-[13px] sm:text-sm rounded-full py-3.5 px-4 shadow-lg transition">
         SIM! QUERO O PLANO COMPLETO POR R$ 23,90
       </a>
 
-      <a href="https://pay.cakto.com.br/3cxvikj" data-checkout="basico"
+      <a href="https://zyrocheckout.com/checkout/checkout-824c3ba7" data-checkout="basico"
         class="inline-block mt-3 text-[11px] text-slate-500 hover:text-slate-700 underline underline-offset-2">
         Não obrigado, quero continuar apenas com o Plano Básico por R$ 17,90
       </a>
@@ -1469,9 +1469,9 @@
     // =========================================================================
     // 1. VARIÁVEIS DE CONFIGURAÇÃO (EDITE AQUI)
     // =========================================================================
-    const CHECKOUT_BASICO_URL = "https://pay.cakto.com.br/3cxvikj";   // R$ 17,90
-    const CHECKOUT_COMPLETO_URL = "https://pay.cakto.com.br/bwfw5vj_1462295"; // R$ 27,90
-    const CHECKOUT_UPGRADE_URL = "https://pay.cakto.com.br/kcnqv48";  // R$ 23,90 (pop-up de upgrade)
+    const CHECKOUT_BASICO_URL = "https://zyrocheckout.com/checkout/checkout-824c3ba7";   // R$ 17,90
+    const CHECKOUT_COMPLETO_URL = "https://zyrocheckout.com/checkout/manual-inverter"; // R$ 27,90
+    const CHECKOUT_UPGRADE_URL = "https://zyrocheckout.com/checkout/paymanualinverter";  // R$ 23,90 (pop-up de upgrade)
 
     // =========================================================================
     // 2. VERIFICAÇÃO DE IMAGENS FALLBACK
@@ -1574,33 +1574,6 @@
           if (!target) return;
           e.preventDefault();
           target.scrollIntoView({ behavior: "smooth", block: "start" });
-        });
-      });
-    }
-
-    // InitiateCheckout no clique dos botões de checkout (1 por visita, com valor)
-    function setupPixelEvents() {
-      const values = { completo: 27.90, upgrade: 23.90, basico: 17.90 };
-      const names = { completo: "Plano Completo", upgrade: "Plano Completo (upgrade)", basico: "Plano Básico" };
-      let icSent = false;
-
-      document.querySelectorAll("a[data-checkout]").forEach((anchor) => {
-        anchor.addEventListener("click", (e) => {
-          if (icSent || typeof window.fbq !== "function") return;
-          icSent = true;
-          const plan = anchor.getAttribute("data-checkout");
-          try {
-            window.fbq("track", "InitiateCheckout", {
-              value: values[plan] || 0,
-              currency: "BRL",
-              content_name: names[plan] || plan,
-              num_items: 1
-            });
-          } catch (err) { return; }
-          // pequena espera para o evento sair antes de abrir o checkout
-          e.preventDefault();
-          const href = anchor.href;
-          setTimeout(() => { window.location.href = href; }, 300);
         });
       });
     }
@@ -2032,7 +2005,6 @@
       verifyLoadedImages();
       setupCheckoutLinks();
       setupAnchorScroll();
-      setupPixelEvents();
       setupCarousels();
       setupModals();
     });
