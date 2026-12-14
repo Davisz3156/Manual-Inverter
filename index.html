@@ -75,6 +75,21 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+
+    /* Trava a página no eixo horizontal (celular e tablet). Carrosséis e zoom seguem funcionando. */
+    html {
+      overflow-x: hidden;
+      overscroll-behavior-x: none;
+      touch-action: pan-y pinch-zoom;
+    }
+    body {
+      overflow-x: clip;
+      position: relative;
+      max-width: 100%;
+    }
+    @supports not (overflow: clip) {
+      body { overflow-x: hidden; }
+    }
   </style>
 
   <!-- Utmizey Pixel de Vendas -->
