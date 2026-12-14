@@ -92,24 +92,23 @@
     }
   </style>
 
-  <!-- Utmizey Pixel de Vendas -->
-  <script src="https://cdn.mizey.com.br/v3/pixel.js" data-utmizey-pixel="23626c11-b83d-444d-8061-8d22eeb97585" defer></script>
-
   <!-- Utmizey Script de UTMs -->
   <script src="https://cdn.mizey.com.br/v3/utmizey.js" data-utmizey-id="2602fc0d-7a48-4657-bc74-94fd23eb893d" defer></script>
 
-  <!-- Meta Pixel (direto na página): 1 PageView por visita. InitiateCheckout sai nos botões de checkout. -->
+  <!-- Meta Pixel (direto na página): 1 PageView por visita. InitiateCheckout fica com o checkout (Cakto). -->
   <script>
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
     n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
     n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
     t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
     document,'script','https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '1140689912113974');
+    fbq.disablePushState = true;                       // não dispara PageView ao rolar/trocar #âncora
+    fbq('set', 'autoConfig', false, '1011737011531874'); // sem eventos automáticos (ViewContent, cliques)
+    fbq('init', '1011737011531874');
     fbq('track', 'PageView');
   </script>
   <noscript><img height="1" width="1" style="display:none" alt=""
-    src="https://www.facebook.com/tr?id=1140689912113974&ev=PageView&noscript=1" /></noscript>
+    src="https://www.facebook.com/tr?id=1011737011531874&ev=PageView&noscript=1" /></noscript>
 </head>
 
 <body class="antialiased selection:bg-[#18A957] selection:text-white">
@@ -1566,31 +1565,19 @@
     }
 
     // =========================================================================
-    // 5B. META PIXEL: InitiateCheckout no clique dos botões de checkout
-    //     (o "QUERO O PLANO BÁSICO" só abre o pop-up; o IC sai na escolha final)
+    // 5B. ROLAGEM DOS BOTÕES DE ÂNCORA (sem mudar o endereço)
     // =========================================================================
-    function setupPixelEvents() {
-      const values = { completo: 27.90, upgrade: 23.90, basico: 17.90 };
-      const names = { completo: "Plano Completo", upgrade: "Plano Completo (upgrade)", basico: "Plano Básico" };
-      let icSent = false;
-
-      document.querySelectorAll("a[data-checkout]").forEach((anchor) => {
+    // Botões que só rolam até os planos: rolam sem mudar o endereço (#planos),
+    // para o pixel não contar um PageView novo a cada clique.
+    function setupAnchorScroll() {
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        const id = anchor.getAttribute("href").slice(1);
+        if (!id) return;
         anchor.addEventListener("click", (e) => {
-          if (icSent || typeof window.fbq !== "function") return;
-          icSent = true;
-          const plan = anchor.getAttribute("data-checkout");
-          try {
-            window.fbq("track", "InitiateCheckout", {
-              value: values[plan] || 0,
-              currency: "BRL",
-              content_name: names[plan] || plan,
-              num_items: 1
-            });
-          } catch (err) { return; }
-          // pequena espera para o evento sair antes de abrir o checkout
+          const target = document.getElementById(id);
+          if (!target) return;
           e.preventDefault();
-          const href = anchor.href;
-          setTimeout(() => { window.location.href = href; }, 300);
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
         });
       });
     }
@@ -2021,7 +2008,7 @@
       renderDynamicDate();
       verifyLoadedImages();
       setupCheckoutLinks();
-      setupPixelEvents();
+      setupAnchorScroll();
       setupCarousels();
       setupModals();
     });
