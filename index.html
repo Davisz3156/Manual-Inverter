@@ -15,9 +15,24 @@
   <meta property="og:description"
     content="+140 diagnósticos prontos em um App com busca e filtros no celular + PDF em A4 para consultar com o aparelho aberto na sua frente." />
 
-  <!-- Favicon SVG leve -->
-  <link rel="icon" type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23081E38'/%3E%3Cpath d='M35 12L18 35h13l-2 17 17-23H33l2-17z' fill='%2318A957' stroke='%23FFFFFF' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <!-- Favicon (mesmo ícone do app): arquivo ./assets/favicon.<extensão>; a página acha a extensão sozinha -->
+  <link rel="icon" id="site-icon" href="data:," />
+  <link rel="apple-touch-icon" id="site-apple" href="data:," />
+  <script>
+    (function () {
+      var exts = ["png", "webp", "ico", "svg", "jpg", "jpeg"];
+      var icon = document.getElementById("site-icon");
+      var apple = document.getElementById("site-apple");
+      (function tryExt(i) {
+        if (i >= exts.length) return;
+        var url = "./assets/favicon." + exts[i];
+        var img = new Image();
+        img.onload = function () { icon.href = url; apple.href = url; };
+        img.onerror = function () { tryExt(i + 1); };
+        img.src = url;
+      })(0);
+    })();
+  </script>
 
   <!-- Google Fonts: Plus Jakarta Sans (800) & Inter (400/500/600) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -92,26 +107,11 @@
     }
   </style>
 
-  <!-- Utmizey Pixel de Vendas -->
-  <script src="https://cdn.mizey.com.br/v3/pixel.js" data-utmizey-pixel="4e384a51-72fa-459d-b3df-a0ca3fe823d4" defer></script>
+  <!-- Utmizey Pixel de Vendas (gerencia o novo Meta Pixel 1428394906032838 + API sem duplicar PageView) -->
+  <script src="https://cdn.mizey.com.br/v3/pixel.js" data-utmizey-pixel="c2783d5f-9735-49f3-943c-40328a4d018e" defer></script>
 
   <!-- Utmizey Script de UTMs -->
   <script src="https://cdn.mizey.com.br/v3/utmizey.js" data-utmizey-id="2602fc0d-7a48-4657-bc74-94fd23eb893d" defer></script>
-
-  <!-- Meta Pixel (direto na página): 1 PageView por visita. InitiateCheckout sai no próprio checkout (Zyro). -->
-  <script>
-    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
-    document,'script','https://connect.facebook.net/en_US/fbevents.js');
-    fbq.disablePushState = true;                       // não dispara PageView ao rolar/trocar #âncora
-    fbq('set', 'autoConfig', false, '1140689912113974'); // sem eventos automáticos (ViewContent, cliques)
-    fbq('init', '1140689912113974');
-    fbq('track', 'PageView');
-  </script>
-  <noscript><img height="1" width="1" style="display:none" alt=""
-    src="https://www.facebook.com/tr?id=1140689912113974&ev=PageView&noscript=1" /></noscript>
 </head>
 
 <body class="antialiased selection:bg-[#18A957] selection:text-white">
@@ -315,6 +315,29 @@
         <p class="text-[11px] text-slate-300 text-center mt-4 px-4">
           Toque em qualquer diagnóstico para ampliar em tela cheia
         </p>
+      </div>
+
+      <!-- Vídeo: app funcionando (hospedado no Cloudflare R2; só baixa ao dar play) -->
+      <div id="video-app" style="background:#F4F7FB;padding:44px 16px 40px;">
+        <div style="max-width:560px;margin:0 auto;text-align:center;">
+          <h2 class="font-display" style="font-size:clamp(22px,6vw,30px);font-weight:800;color:#081E38;line-height:1.15;margin:0;">
+            Veja o app funcionando em menos de 1&nbsp;minuto
+          </h2>
+          <p style="font-size:15px;color:#475569;line-height:1.45;margin:10px auto 0;max-width:460px;">
+            Do defeito ao diagnóstico em segundos, direto no celular, sem folhear PDF.
+          </p>
+          <div style="margin:22px auto 0;width:min(320px,100%,calc(78vh * 9 / 16));aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#081E38;box-shadow:0 10px 30px rgba(8,30,56,.25);">
+            <video controls playsinline preload="metadata"
+              src="https://pub-381dd310173b42cea18ea2f8a65c05ca.r2.dev/app%20funcionando.mp4#t=0.1"
+              style="display:block;width:100%;height:100%;object-fit:contain;background:#081E38;">
+              Seu navegador não conseguiu carregar o vídeo.
+            </video>
+          </div>
+          <a href="#planos"
+            style="display:inline-block;margin-top:22px;padding:14px 26px;border-radius:999px;background:#18A957;color:#fff;font-weight:800;font-size:15px;text-decoration:none;box-shadow:0 6px 18px rgba(24,169,87,.35);">
+            Gostou? Garanta o seu acesso agora&nbsp;↓
+          </a>
+        </div>
       </div>
 
       <!-- Comparativo PDF comum x App -->
@@ -1124,12 +1147,12 @@
           </ul>
 
           <div class="text-center mt-6 pt-5 border-t border-stone-300/70">
-            <p class="text-[12px] text-slate-600">de <del>R$ 47,90</del> por:</p>
+            <p class="text-[12px] text-slate-600">de <del>R$ 29,90</del> por:</p>
             <p class="font-display text-[38px] font-extrabold text-[#081E38] leading-tight mt-0.5">
               R$ 17,90
             </p>
             <p class="text-[11px] text-slate-600 font-medium mb-5">
-              pagamento único • Você economiza R$ 30,00
+              pagamento único • Você economiza R$ 12,00
             </p>
 
             <button id="btn-plano-basico" type="button"
@@ -1244,15 +1267,15 @@
           </ul>
 
           <div class="text-center mt-6 pt-5 border-t border-white/15">
-            <p class="text-[12px] text-slate-300">de <del>R$ 147,90</del> por:</p>
+            <p class="text-[12px] text-slate-300">de <del>R$ 57,90</del> por:</p>
             <p class="font-display text-[42px] font-extrabold text-[#18A957] leading-tight mt-0.5">
               R$ 27,90
             </p>
             <p class="text-[11px] text-slate-300 font-medium mb-5">
-              ou 6x de R$ 5,22 • Você economiza R$ 120,00
+              ou 6x de R$ 5,33 • Você economiza R$ 30,00
             </p>
 
-            <a href="https://zyrocheckout.com/checkout/manual-inverter" data-checkout="completo"
+            <a href="https://pay.manualinverter.online/checkout/v5/bZPJU00wWL5DGyHeBPAiPw" data-checkout="completo"
               class="block w-full bg-[#18A957] hover:bg-[#148F49] text-white font-bold text-sm rounded-full py-3.5 text-center shadow-lg transition">
               QUERO O PLANO COMPLETO
             </a>
@@ -1373,6 +1396,9 @@
         <span>•</span>
         <button type="button" data-legal="privacidade"
           class="hover:text-white underline underline-offset-2 cursor-pointer">Privacidade</button>
+        <span>•</span>
+        <a href="https://wa.me/message/XYFSNA2AY4L4O1" target="_blank" rel="noopener noreferrer"
+          class="hover:text-white underline underline-offset-2 cursor-pointer">Suporte</a>
       </div>
       <p class="text-[10.5px] text-slate-500 leading-relaxed pt-1">
         Este site não faz parte do Facebook ou da Meta Platforms, Inc. Além disso, este site não é endossado pelo
@@ -1384,6 +1410,13 @@
   <!-- =====================================================================
        POP-UP MODAL DE UPGRADE (DISPARADO AO CLICAR NO PLANO BÁSICO)
   ====================================================================== -->
+
+  <!-- Suporte no WhatsApp (ícone flutuante) -->
+  <a href="https://wa.me/message/XYFSNA2AY4L4O1" target="_blank" rel="noopener noreferrer" aria-label="Falar com o suporte no WhatsApp"
+    id="wa-float" style="position:fixed;right:14px;bottom:14px;z-index:40;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .3s ease,transform .3s ease,visibility .3s;width:54px;height:54px;border-radius:9999px;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.35);">
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+  </a>
+
   <div id="upgrade-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog"
     aria-modal="true" aria-labelledby="upgrade-title">
     <div id="upgrade-backdrop" class="absolute inset-0 bg-[#081E38]/80 backdrop-blur-sm"></div>
@@ -1404,12 +1437,12 @@
         único)
       </p>
 
-      <a href="https://zyrocheckout.com/checkout/paymanualinverter" data-checkout="upgrade"
+      <a href="https://pay.manualinverter.online/checkout/v5/uHXbSm6ybbwZ3zrUOQ8zTG" data-checkout="upgrade"
         class="mt-5 block w-full bg-[#18A957] hover:bg-[#148F49] text-white font-bold text-[13px] sm:text-sm rounded-full py-3.5 px-4 shadow-lg transition">
         SIM! QUERO O PLANO COMPLETO POR R$ 23,90
       </a>
 
-      <a href="https://zyrocheckout.com/checkout/checkout-824c3ba7" data-checkout="basico"
+      <a href="https://pay.manualinverter.online/checkout/v5/8nNMYIw72lH3v3BcgLfuoJ" data-checkout="basico"
         class="inline-block mt-3 text-[11px] text-slate-500 hover:text-slate-700 underline underline-offset-2">
         Não obrigado, quero continuar apenas com o Plano Básico por R$ 17,90
       </a>
@@ -1472,9 +1505,9 @@
     // =========================================================================
     // 1. VARIÁVEIS DE CONFIGURAÇÃO (EDITE AQUI)
     // =========================================================================
-    const CHECKOUT_BASICO_URL = "https://zyrocheckout.com/checkout/checkout-824c3ba7";   // R$ 17,90
-    const CHECKOUT_COMPLETO_URL = "https://zyrocheckout.com/checkout/manual-inverter"; // R$ 27,90
-    const CHECKOUT_UPGRADE_URL = "https://zyrocheckout.com/checkout/paymanualinverter";  // R$ 23,90 (pop-up de upgrade)
+    const CHECKOUT_BASICO_URL = "https://pay.manualinverter.online/checkout/v5/8nNMYIw72lH3v3BcgLfuoJ";   // R$ 17,90
+    const CHECKOUT_COMPLETO_URL = "https://pay.manualinverter.online/checkout/v5/bZPJU00wWL5DGyHeBPAiPw"; // R$ 27,90
+    const CHECKOUT_UPGRADE_URL = "https://pay.manualinverter.online/checkout/v5/uHXbSm6ybbwZ3zrUOQ8zTG";  // R$ 23,90 (pop-up de upgrade)
 
     // =========================================================================
     // 2. VERIFICAÇÃO DE IMAGENS FALLBACK
@@ -1579,6 +1612,29 @@
           target.scrollIntoView({ behavior: "smooth", block: "start" });
         });
       });
+    }
+
+
+    // =========================================================================
+    // 5C. ÍCONE DO WHATSAPP: aparece só depois de rolar até o fim da primeira dobra
+    // =========================================================================
+    function setupWhatsappFloat() {
+      const btn = document.getElementById("wa-float");
+      if (!btn) return;
+      const hero = document.querySelector("header");
+      const limit = () => (hero ? hero.offsetTop + hero.offsetHeight : window.innerHeight * 1.5);
+      let shown = false;
+      function update() {
+        const show = window.scrollY > limit();
+        if (show === shown) return;
+        shown = show;
+        btn.style.opacity = show ? "1" : "0";
+        btn.style.visibility = show ? "visible" : "hidden";
+        btn.style.transform = show ? "translateY(0)" : "translateY(12px)";
+      }
+      window.addEventListener("scroll", update, { passive: true });
+      window.addEventListener("resize", update);
+      update();
     }
 
     // =========================================================================
@@ -2008,6 +2064,7 @@
       verifyLoadedImages();
       setupCheckoutLinks();
       setupAnchorScroll();
+      setupWhatsappFloat();
       setupCarousels();
       setupModals();
     });
