@@ -439,12 +439,26 @@
           <p style="font-size:15px;color:#475569;line-height:1.45;margin:10px auto 0;max-width:460px;">
             Do defeito ao diagnóstico em segundos, direto no celular, sem folhear PDF.
           </p>
-          <div style="margin:22px auto 0;width:min(320px,100%,calc(78vh * 9 / 16));aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#081E38;box-shadow:0 10px 30px rgba(8,30,56,.25);">
+          <div style="position:relative;margin:22px auto 0;width:min(320px,100%,calc(78vh * 9 / 16));aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#081E38;box-shadow:0 10px 30px rgba(8,30,56,.25);">
             <video id="video-app-player" controls playsinline preload="metadata"
-              src="https://pub-381dd310173b42cea18ea2f8a65c05ca.r2.dev/1214.mp4#t=0.1"
+              poster="./assets/videoapp.webp"
+              src="https://pub-381dd310173b42cea18ea2f8a65c05ca.r2.dev/1214.mp4"
               style="display:block;width:100%;height:100%;object-fit:contain;background:#081E38;">
               Seu navegador não conseguiu carregar o vídeo.
             </video>
+            <button id="video-app-start" type="button" aria-label="Assistir ao vídeo"
+              style="position:absolute;left:0;top:0;right:0;bottom:56px;width:100%;background:transparent;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;"></button>
+            <script>
+              (function(){
+                var v=document.getElementById('video-app-player'),b=document.getElementById('video-app-start');
+                if(!v||!b)return;
+                b.addEventListener('click',function(){
+                  var p=v.play(); if(p&&p.catch)p.catch(function(){});
+                });
+                v.addEventListener('play',function(){b.style.display='none';});
+                v.addEventListener('ended',function(){b.style.display='block';});
+              })();
+            </script>
           </div>
           <a href="#planos"
             style="display:inline-block;margin-top:22px;padding:14px 26px;border-radius:999px;background:#18A957;color:#fff;font-weight:800;font-size:15px;text-decoration:none;box-shadow:0 6px 18px rgba(24,169,87,.35);">
@@ -1172,10 +1186,7 @@
     ==================================================================== -->
     <section id="planos" class="bg-white py-14 px-4">
       <div class="text-center">
-        <span class="inline-block bg-[#E67E22] text-white text-[11px] font-bold px-3.5 py-1 rounded-full">
-          🔥 ÚLTIMA CHANCE — OFERTA TERMINA HOJE
-        </span>
-        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#081E38] mt-3">
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#081E38]">
           ESCOLHA COMO VOCÊ VAI TRABALHAR NESTE VERÃO
         </h2>
       </div>
@@ -1252,9 +1263,6 @@
           <div class="flex flex-wrap items-center justify-center gap-1.5 mb-3">
             <span class="bg-[#18A957] text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full">
               ⚡ MAIS VENDIDO
-            </span>
-            <span class="bg-[#E67E22] text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full">
-              ÚLTIMA CHANCE — OFERTA TERMINA HOJE
             </span>
           </div>
 
