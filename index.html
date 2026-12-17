@@ -8,7 +8,7 @@
         t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "zuixbmfxmw");
-</script>
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Manual Inverter — +140 Diagnósticos Split &amp; Inverter | App de Busca Rápida + Manual PDF</title>
@@ -1812,7 +1812,8 @@
         if (!primaryGroup) return null;
 
         // Duplica o conjunto para garantir preenchimento contínuo e loop invisível em qualquer largura de tela
-        for (let copy = 0; copy < 2; copy++) {
+        const copiesNeeded = window.innerWidth <= 900 ? 1 : 2;
+        for (let copy = 0; copy < copiesNeeded; copy++) {
           const clone = primaryGroup.cloneNode(true);
           clone.setAttribute("aria-hidden", "true");
           clone.querySelectorAll("button").forEach((b) => b.setAttribute("tabindex", "-1"));
@@ -1828,6 +1829,8 @@
         let holdUntil = 0;
         let suppressClickUntil = 0;
         let lastFrameTime = performance.now();
+        let inView = true;
+        let rafRunning = false;
 
         function measureWidth() {
           const w = primaryGroup.getBoundingClientRect().width;
@@ -1873,6 +1876,7 @@
 
         // Loop contínuo em GPU (translate3d)
         function tick(now) {
+          if (!inView) { rafRunning = false; return; }
           const rawDt = (now - lastFrameTime) / 1000;
           lastFrameTime = now;
           const dt = Math.min(Math.max(rawDt, 0), 0.05);
@@ -1901,11 +1905,25 @@
 
           requestAnimationFrame(tick);
         }
-        requestAnimationFrame(tick);
+        function startLoop() {
+          if (rafRunning) return;
+          rafRunning = true;
+          lastFrameTime = performance.now();
+          requestAnimationFrame(tick);
+        }
+        startLoop();
+        if ("IntersectionObserver" in window) {
+          new IntersectionObserver((entries) => {
+            inView = entries.some((e) => e.isIntersecting);
+            if (inView) startLoop();
+          }, { rootMargin: "120px 0px" }).observe(wrapper);
+        }
+        track.style.willChange = "transform";
 
         // Pausa suave ao passar o mouse (hover) apenas nesta faixa
+        const canHover = window.matchMedia ? window.matchMedia("(hover: hover)").matches : true;
         wrapper.addEventListener("mouseenter", () => {
-          isHovering = true;
+          if (canHover) isHovering = true;
         });
         wrapper.addEventListener("mouseleave", () => {
           isHovering = false;
@@ -1975,7 +1993,6 @@
           }
 
           if (touchAxis === "x") {
-            e.preventDefault();
             const dx = cx - touchLastX;
             touchLastX = cx;
             maxTouchDelta = Math.max(maxTouchDelta, Math.abs(totalDx));
@@ -1983,7 +2000,7 @@
             normalizeOffset();
             applyTransform(false);
           }
-        }, { passive: false });
+        }, { passive: true });
 
         function finishTouchDrag() {
           if (!isTouching) return;
