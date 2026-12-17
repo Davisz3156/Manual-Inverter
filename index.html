@@ -1811,7 +1811,6 @@
         const primaryGroup = track.querySelector(".marquee-group");
         if (!primaryGroup) return null;
 
-        // Duplica o conjunto para garantir preenchimento contínuo e loop invisível em qualquer largura de tela
         const copiesNeeded = window.innerWidth <= 900 ? 1 : 2;
         for (let copy = 0; copy < copiesNeeded; copy++) {
           const clone = primaryGroup.cloneNode(true);
@@ -1820,114 +1819,82 @@
           track.appendChild(clone);
         }
 
+        // Animação feita pelo próprio navegador (Web Animations API), fora do JavaScript a cada quadro:
+        // roda na GPU/compositor e não trava quando a página está ocupada.
+        track.style.willChange = "transform";
+        track.style.backfaceVisibility = "hidden";
+        const canHover = window.matchMedia ? window.matchMedia("(hover: hover)").matches : true;
+
         let groupWidth = 0;
-        let offset = 0;
-        let speedMul = 1;
+        let anim = null;
+        let durationMs = cycleDurationSec * 1000;
         let isHovering = false;
         let isTouching = false;
         let isDragging = false;
-        let holdUntil = 0;
-        let suppressClickUntil = 0;
-        let lastFrameTime = performance.now();
         let inView = true;
-        let rafRunning = false;
+        let holdTimer = null;
+        let holding = false;
+        let suppressClickUntil = 0;
 
-        function measureWidth() {
+        function build() {
           const w = primaryGroup.getBoundingClientRect().width;
-          if (w > 0) groupWidth = w;
+          if (!(w > 0)) return;
+          if (anim && Math.abs(w - groupWidth) < 1) return;
+          const progress = anim && anim.effect ? ((anim.currentTime || 0) % durationMs) / durationMs : (direction > 0 ? 0.5 : 0);
+          groupWidth = w;
+          if (anim) anim.cancel();
+          const from = direction < 0 ? 0 : -groupWidth;
+          const to = direction < 0 ? -groupWidth : 0;
+          anim = track.animate(
+            [{ transform: `translate3d(${from}px,0,0)` }, { transform: `translate3d(${to}px,0,0)` }],
+            { duration: durationMs, iterations: Infinity, easing: "linear" }
+          );
+          anim.currentTime = progress * durationMs;
+          update();
         }
 
-        function normalizeOffset() {
-          if (groupWidth <= 0) return;
-          while (offset <= -groupWidth) offset += groupWidth;
-          while (offset > 0) offset -= groupWidth;
+        function update() {
+          if (!anim) return;
+          const stop = isHovering || isTouching || isDragging || holding || isLightboxOpen || !inView || document.hidden;
+          if (stop && anim.playState === "running") anim.pause();
+          else if (!stop && anim.playState !== "running") anim.play();
         }
 
-        function applyTransform(snapToPixel = false) {
-          if (snapToPixel) {
-            const dpr = window.devicePixelRatio || 1;
-            const snapped = Math.round(offset * dpr) / dpr;
-            track.style.transform = `translate3d(${snapped}px, 0, 0)`;
-          } else {
-            track.style.transform = `translate3d(${offset.toFixed(2)}px, 0, 0)`;
-          }
+        // Move a faixa manualmente (arraste/swipe) ajustando o tempo da animação
+        function nudge(dx) {
+          if (!anim || !groupWidth) return;
+          const msPerPx = durationMs / groupWidth;
+          let t = (anim.currentTime || 0) + direction * dx * msPerPx;
+          t = ((t % durationMs) + durationMs) % durationMs;
+          anim.currentTime = t;
         }
 
-        measureWidth();
-        if (direction > 0 && groupWidth > 0) {
-          offset = -(groupWidth * 0.5);
+        function holdFor(ms) {
+          holding = true;
+          clearTimeout(holdTimer);
+          holdTimer = setTimeout(() => { holding = false; update(); }, ms);
+          update();
         }
-        applyTransform(true);
 
+        build();
+        if (document.readyState !== "complete") window.addEventListener("load", build);
         if ("ResizeObserver" in window) {
-          const ro = new ResizeObserver(() => {
-            measureWidth();
-            normalizeOffset();
-            applyTransform(speedMul === 0);
-          });
-          ro.observe(primaryGroup);
+          new ResizeObserver(() => build()).observe(primaryGroup);
         } else {
-          window.addEventListener("resize", () => {
-            measureWidth();
-            normalizeOffset();
-            applyTransform(true);
-          });
+          window.addEventListener("resize", build);
         }
+        document.addEventListener("visibilitychange", update);
 
-        // Loop contínuo em GPU (translate3d)
-        function tick(now) {
-          if (!inView) { rafRunning = false; return; }
-          const rawDt = (now - lastFrameTime) / 1000;
-          lastFrameTime = now;
-          const dt = Math.min(Math.max(rawDt, 0), 0.05);
-
-          if (!groupWidth) measureWidth();
-
-          const manualActive = isHovering || isTouching || isDragging || isLightboxOpen || document.hidden || Date.now() < holdUntil;
-          const targetMul = manualActive ? 0 : 1;
-
-          if (isDragging || isTouching) {
-            speedMul = 0;
-          } else {
-            const ease = 1 - Math.exp(-dt * 9);
-            speedMul += (targetMul - speedMul) * ease;
-            if (targetMul === 0 && speedMul < 0.002) speedMul = 0;
-          }
-
-          if (speedMul > 0 && groupWidth > 0 && dt > 0) {
-            const pxPerSec = (groupWidth / cycleDurationSec) * speedMul;
-            offset += direction * pxPerSec * dt;
-            normalizeOffset();
-            applyTransform(false);
-          } else if (speedMul === 0) {
-            applyTransform(true);
-          }
-
-          requestAnimationFrame(tick);
-        }
-        function startLoop() {
-          if (rafRunning) return;
-          rafRunning = true;
-          lastFrameTime = performance.now();
-          requestAnimationFrame(tick);
-        }
-        startLoop();
         if ("IntersectionObserver" in window) {
           new IntersectionObserver((entries) => {
             inView = entries.some((e) => e.isIntersecting);
-            if (inView) startLoop();
-          }, { rootMargin: "120px 0px" }).observe(wrapper);
+            update();
+          }, { rootMargin: "100px 0px" }).observe(wrapper);
         }
-        track.style.willChange = "transform";
 
-        // Pausa suave ao passar o mouse (hover) apenas nesta faixa
-        const canHover = window.matchMedia ? window.matchMedia("(hover: hover)").matches : true;
-        wrapper.addEventListener("mouseenter", () => {
-          if (canHover) isHovering = true;
-        });
-        wrapper.addEventListener("mouseleave", () => {
-          isHovering = false;
-        });
+        // Pausa ao passar o mouse (somente em dispositivos com mouse)
+        wrapper.addEventListener("mouseenter", () => { if (canHover) { isHovering = true; update(); } });
+        wrapper.addEventListener("mouseleave", () => { isHovering = false; update(); });
 
         // Arraste manual no desktop
         let dragStartX = 0;
@@ -1937,19 +1904,16 @@
         wrapper.addEventListener("mousedown", (e) => {
           if (e.button !== 0) return;
           isDragging = true;
-          dragStartX = e.clientX;
-          dragLastX = e.clientX;
+          dragStartX = dragLastX = e.clientX;
           maxDragDelta = 0;
+          update();
         });
 
         window.addEventListener("mousemove", (e) => {
           if (!isDragging) return;
-          const dx = e.clientX - dragLastX;
+          nudge(e.clientX - dragLastX);
           dragLastX = e.clientX;
           maxDragDelta = Math.max(maxDragDelta, Math.abs(e.clientX - dragStartX));
-          offset += dx;
-          normalizeOffset();
-          applyTransform(true);
         });
 
         function finishMouseDrag() {
@@ -1957,14 +1921,13 @@
           isDragging = false;
           if (maxDragDelta > 8) {
             suppressClickUntil = Date.now() + 260;
-            holdUntil = Date.now() + 1200;
-          }
+            holdFor(1200);
+          } else update();
         }
-
         window.addEventListener("mouseup", finishMouseDrag);
         wrapper.addEventListener("mouseleave", finishMouseDrag);
 
-        // Swipe horizontal no mobile sem bloquear rolagem vertical da página
+        // Swipe horizontal no mobile (eventos passivos: nunca seguram a rolagem da página)
         let touchStartX = 0;
         let touchStartY = 0;
         let touchLastX = 0;
@@ -1973,32 +1936,26 @@
 
         wrapper.addEventListener("touchstart", (e) => {
           if (e.touches.length !== 1) return;
-          isTouching = true;
-          touchStartX = e.touches[0].clientX;
+          touchStartX = touchLastX = e.touches[0].clientX;
           touchStartY = e.touches[0].clientY;
-          touchLastX = touchStartX;
           touchAxis = null;
           maxTouchDelta = 0;
         }, { passive: true });
 
         wrapper.addEventListener("touchmove", (e) => {
-          if (!isTouching || e.touches.length !== 1) return;
+          if (e.touches.length !== 1) return;
           const cx = e.touches[0].clientX;
           const cy = e.touches[0].clientY;
           const totalDx = cx - touchStartX;
           const totalDy = cy - touchStartY;
-
           if (!touchAxis && (Math.abs(totalDx) > 6 || Math.abs(totalDy) > 6)) {
             touchAxis = Math.abs(totalDx) >= Math.abs(totalDy) ? "x" : "y";
+            if (touchAxis === "x") { isTouching = true; update(); }
           }
-
           if (touchAxis === "x") {
-            const dx = cx - touchLastX;
+            nudge(cx - touchLastX);
             touchLastX = cx;
             maxTouchDelta = Math.max(maxTouchDelta, Math.abs(totalDx));
-            offset += dx;
-            normalizeOffset();
-            applyTransform(false);
           }
         }, { passive: true });
 
@@ -2007,20 +1964,17 @@
           isTouching = false;
           if (maxTouchDelta > 8) {
             suppressClickUntil = Date.now() + 260;
-            holdUntil = Date.now() + 1500;
-          }
+            holdFor(1500);
+          } else update();
         }
-
         wrapper.addEventListener("touchend", finishTouchDrag, { passive: true });
         wrapper.addEventListener("touchcancel", finishTouchDrag, { passive: true });
 
-        // Garante carregamento antecipado de todos os diagnósticos originais e duplicados
+        // Carrega antecipadamente as imagens quando a faixa está chegando na tela
         if ("IntersectionObserver" in window) {
           const io = new IntersectionObserver((entries) => {
             if (entries.some((e) => e.isIntersecting)) {
-              wrapper.querySelectorAll("img[loading='lazy']").forEach((img) => {
-                img.setAttribute("loading", "eager");
-              });
+              wrapper.querySelectorAll("img[loading='lazy']").forEach((img) => img.setAttribute("loading", "eager"));
               io.disconnect();
             }
           }, { rootMargin: "650px 0px" });
@@ -2029,10 +1983,9 @@
 
         return {
           wrapper,
-          getOffset: () => offset,
-          getGroupWidth: () => groupWidth,
+          update,
           getSuppressClickUntil: () => suppressClickUntil,
-          getIsPaused: () => speedMul === 0
+          getIsPaused: () => !anim || anim.playState !== "running"
         };
       }
 
@@ -2077,6 +2030,7 @@
       function openZoom(index) {
         if (!zoomModal) return;
         isLightboxOpen = true;
+        marqueeControllers.forEach((c) => c.update());
         renderZoom(index);
         zoomModal.classList.remove("hidden");
         zoomModal.classList.add("flex", "flex-col");
@@ -2086,6 +2040,7 @@
       function closeZoom() {
         if (!zoomModal || zoomModal.classList.contains("hidden")) return;
         isLightboxOpen = false;
+        marqueeControllers.forEach((c) => c.update());
         zoomModal.classList.add("hidden");
         zoomModal.classList.remove("flex", "flex-col");
         document.body.style.overflow = "";
