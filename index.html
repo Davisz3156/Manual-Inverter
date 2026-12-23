@@ -406,7 +406,7 @@
           Técnico que só lê o código <strong style="color:#F87171;">troca peça</strong>.<br>
           Técnico que segue a ordem certa dos testes <strong style="color:#34D399;">acha o defeito</strong>.
         </p>
-        <a href="#planos" style="display:inline-block;margin-top:22px;padding:14px 28px;border-radius:999px;background:#18A957;color:#fff;font-weight:800;font-size:14px;text-decoration:none;box-shadow:0 6px 18px rgba(24,169,87,.35);">
+        <a href="#plano-completo" style="display:inline-block;margin-top:22px;padding:14px 28px;border-radius:999px;background:#18A957;color:#fff;font-weight:800;font-size:14px;text-decoration:none;box-shadow:0 6px 18px rgba(24,169,87,.35);">
           QUERO PARAR DE CHUTAR DEFEITO
         </a>
         <p style="font-size:11px;color:#CBD5E1;margin:10px 0 0;">
@@ -551,7 +551,7 @@
               })();
             </script>
           </div>
-          <a href="#planos"
+          <a href="#plano-completo"
             style="display:inline-block;margin-top:22px;padding:14px 26px;border-radius:999px;background:#18A957;color:#fff;font-weight:800;font-size:15px;text-decoration:none;box-shadow:0 6px 18px rgba(24,169,87,.35);">
             Quero isso no meu celular agora&nbsp;↓
           </a>
@@ -810,7 +810,7 @@
           <p class="text-[14px] text-slate-300 mt-3 leading-relaxed">
             Cada chamado que você demora para resolver é um chamado que vai para o concorrente.
           </p>
-          <a href="#planos"
+          <a href="#plano-completo"
             class="mt-5 inline-block bg-[#18A957] hover:bg-[#148F49] text-white font-bold text-sm px-8 py-3.5 rounded-full shadow-lg transition">
             CHEGA DE CHUTE. QUERO ACESSAR
           </a>
@@ -1240,7 +1240,7 @@
       </p>
 
       <div class="text-center mt-6">
-        <a href="#planos"
+        <a href="#plano-completo"
           class="inline-block bg-[#18A957] hover:bg-[#148F49] text-white font-bold text-sm px-8 py-3.5 rounded-full shadow-lg transition">
           QUERO NO MEU CELULAR
         </a>
@@ -1272,7 +1272,7 @@
           class="w-full h-auto rounded-xl shadow-md bg-white" onerror="tryNextExt(this)" />
       </div>
       <div class="text-center mt-8">
-        <a href="#planos"
+        <a href="#plano-completo"
           class="inline-block bg-[#18A957] hover:bg-[#148F49] text-white font-bold text-sm px-8 py-3.5 rounded-full shadow-lg transition">
           QUERO TER O MESMO RESULTADO
         </a>
@@ -1356,7 +1356,7 @@
         </div>
 
         <!-- Card 2: PLANO COMPLETO -->
-        <div class="bg-[#081E38] text-white rounded-2xl p-6 relative shadow-xl">
+        <div id="plano-completo" class="bg-[#081E38] text-white rounded-2xl p-6 relative shadow-xl">
           <!-- Selos no Topo -->
           <div class="flex flex-wrap items-center justify-center gap-1.5 mb-3">
             <span class="bg-[#18A957] text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full">
@@ -1591,7 +1591,7 @@
         <details class="rounded-xl border border-slate-200 p-4"><summary class="font-bold text-[#081E38] cursor-pointer">E se eu não gostar?</summary><p class="mt-2 text-slate-600">Você tem 15 dias de garantia. Pede o reembolso e devolvemos 100%, sem burocracia.</p></details>
       </div>
       <div class="text-center mt-8">
-        <a href="#planos" class="inline-block bg-[#18A957] hover:bg-[#148F49] text-white font-bold text-sm px-8 py-3.5 rounded-full shadow-lg transition">QUERO O PLANO COMPLETO</a>
+        <a href="#plano-completo" class="inline-block bg-[#18A957] hover:bg-[#148F49] text-white font-bold text-sm px-8 py-3.5 rounded-full shadow-lg transition">QUERO O PLANO COMPLETO</a>
       </div>
     </section>
 
@@ -1612,7 +1612,7 @@
           </div>
         </div>
         <p class="font-display" style="font-size:20px;font-weight:800;color:#FBBF24;margin:22px 0 0;">A diferença custa R$&nbsp;27,90.</p>
-        <a href="#planos" style="display:inline-block;margin-top:18px;padding:15px 28px;border-radius:999px;background:#18A957;color:#fff;font-weight:800;font-size:14px;text-decoration:none;box-shadow:0 6px 18px rgba(24,169,87,.35);">
+        <a href="#plano-completo" style="display:inline-block;margin-top:18px;padding:15px 28px;border-radius:999px;background:#18A957;color:#fff;font-weight:800;font-size:14px;text-decoration:none;box-shadow:0 6px 18px rgba(24,169,87,.35);">
           COMEÇAR A DIAGNOSTICAR CERTO AGORA
         </a>
       </div>
@@ -1874,6 +1874,7 @@
     // Botões que só rolam até os planos: rolam sem mudar o endereço (#planos),
     // para o pixel não contar um PageView novo a cada clique.
     function setupAnchorScroll() {
+      const FOLGA = 14; // espaço acima do card do Plano Completo
       let timer = null;
       function stop() {
         if (timer) { clearInterval(timer); timer = null; }
@@ -1888,7 +1889,7 @@
       // parar no topo da tela.
       function goTo(target) {
         stop();
-        window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY, behavior: "smooth" });
+        window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - FOLGA, behavior: "smooth" });
         const deadline = Date.now() + 5000;
         let lastY = -1;
         let still = 0;
@@ -1899,7 +1900,7 @@
           lastY = y;
           // So corrige quando a rolagem ja parou, para nao brigar com a animacao
           if (still < 2) return;
-          const off = target.getBoundingClientRect().top;
+          const off = target.getBoundingClientRect().top - FOLGA;
           if (Math.abs(off) > 4) {
             window.scrollTo({ top: y + off, behavior: "smooth" });
             still = 0;
